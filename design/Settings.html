@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Workspace &amp; AI Settings — IoT Teaching Studio (NetClass BMI)</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#f8f9ff",
+            "tertiary": "#261400",
+            "on-surface": "#0b1c30",
+            "secondary-fixed": "#89f5e7",
+            "inverse-on-surface": "#eaf1ff",
+            "bloom-evaluate": "#D97706",
+            "on-background": "#0b1c30",
+            "surface-container-low": "#eff4ff",
+            "secondary-fixed-dim": "#6bd8cb",
+            "on-error-container": "#93000a",
+            "on-error": "#ffffff",
+            "surface-container-high": "#dce9ff",
+            "on-primary-container": "#7c94c8",
+            "bloom-understand": "#0284C7",
+            "tertiary-fixed": "#ffddb8",
+            "on-surface-variant": "#44474f",
+            "primary-fixed": "#d8e2ff",
+            "outline": "#747780",
+            "on-tertiary-fixed": "#2a1700",
+            "outline-variant": "#c4c6d0",
+            "error": "#ba1a1a",
+            "bloom-apply": "#0D9488",
+            "primary": "#00173b",
+            "tertiary-fixed-dim": "#ffb95f",
+            "bloom-remember": "#64748B",
+            "surface-bright": "#f8f9ff",
+            "surface-variant": "#d3e4fe",
+            "secondary": "#006a61",
+            "on-primary": "#ffffff",
+            "primary-fixed-dim": "#aec7fd",
+            "inverse-primary": "#aec7fd",
+            "primary-container": "#0f2c59",
+            "bloom-create": "#DC2626",
+            "on-secondary-fixed-variant": "#005049",
+            "bloom-analyse": "#7C3AED",
+            "surface-dim": "#cbdbf5",
+            "surface-container": "#e5eeff",
+            "on-secondary": "#ffffff",
+            "tertiary-container": "#422700",
+            "on-secondary-container": "#006f66",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed-variant": "#2d4674",
+            "unikl-royal": "#1E3A8A",
+            "surface-tint": "#465e8e",
+            "on-secondary-fixed": "#00201d",
+            "on-tertiary-fixed-variant": "#653e00",
+            "surface-container-highest": "#d3e4fe",
+            "surface-container-lowest": "#ffffff",
+            "inverse-surface": "#213145",
+            "error-container": "#ffdad6",
+            "surface": "#f8f9ff",
+            "on-primary-fixed": "#001a41",
+            "secondary-container": "#86f2e4",
+            "on-tertiary-container": "#cf8400"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "margin": "2rem",
+            "space-xl": "2.5rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "title-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 12px 32px -8px rgba(15, 44, 89, 0.08);
+    }
+    .glass-card:hover {
+      border-color: rgba(255, 255, 255, 0.9);
+    }
+    .canvas-gradient {
+      background: radial-gradient(circle at 12% 10%, rgba(174, 199, 253, 0.35) 0%, transparent 45%),
+                  radial-gradient(circle at 88% 85%, rgba(137, 245, 231, 0.25) 0%, transparent 45%),
+                  linear-gradient(135deg, #f8f9ff 0%, #eff4ff 50%, #e5eeff 100%);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface canvas-gradient min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col justify-between h-screen w-64 sticky top-0 left-0 bg-surface-container-lowest/75 dark:bg-inverse-surface/75 backdrop-blur-md border-r border-outline-variant/40 dark:border-outline/30 shadow-sm dark:shadow-none py-6 px-4 shrink-0 z-30">
+<div>
+<!-- Brand / Lecturer Header -->
+<div class="flex items-center gap-3 px-2 mb-8">
+<div class="w-10 h-10 rounded-full overflow-hidden ring-2 ring-primary/20 shrink-0">
+<img alt="Dr. Aisyah binti Rahman" class="w-full h-full object-cover" data-alt="Professional portrait of Dr. Aisyah binti Rahman, a Malaysian female engineering lecturer in her late 30s wearing a neat navy blazer and light-colored hijab, smiling warmly in a bright modern university office with soft cool-slate lighting and clean academic aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_IP4p19ZRzFenzJpbwlktxJ_NEJL5jFe1e6GuyGum1tohsjPJF9CEo7SbBx2A4Ivwrlk74M_sWYcEbj0MBaK79iS6XeKlPGw1R4ezw5ifB2rFIExAXxet2D0O5WSBFNCpe-UJ_T5teoLPi9jZQaHtdUagqAVbV4zK-m4W-y1y6g2yTPL37kv1nB9k-MDgJr1cu2DI_FMfrf_hho7dONLqG-vwDnR-nnir9K0qTuU"/>
+</div>
+<div class="min-w-0">
+<p class="font-title-md text-title-md text-primary dark:text-inverse-primary truncate">Dr. Aisyah binti Rahman</p>
+<p class="font-label-md text-label-md text-on-surface-variant truncate">Lecturer • UniKL BMI</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Main Navigation" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span>My Courses</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+<span>AI Content Studio</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">memory</span>
+<span>Simulator Library</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">quiz</span>
+<span>Question Bank</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">science</span>
+<span>Assignments &amp; Labs</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span>Analytics</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2.5 rounded-r-lg font-label-lg text-label-lg text-primary dark:text-inverse-primary font-bold border-l-4 border-primary dark:border-inverse-primary pl-3 bg-surface-container/60 hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Institutional Tag -->
+<div class="px-3 py-3 rounded-xl bg-surface-container-low/80 border border-outline-variant/40">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-[18px] text-secondary">verified_user</span>
+<span class="font-label-md text-label-md font-semibold">NetClass BMI v2.4</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">UniKL British Malaysian Institute</p>
+</div>
+</aside>
+<!-- Main Column -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-6 py-3 bg-surface-container-lowest/80 dark:bg-inverse-surface/80 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="flex items-center gap-6">
+<span class="font-title-lg text-title-lg font-extrabold tracking-tight text-primary dark:text-inverse-primary">IoT Teaching Studio</span>
+<!-- Search Bar on Left -->
+<div class="relative hidden sm:block w-72 lg:w-96">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2">search</span>
+<input class="w-full pl-9 pr-4 py-1.5 rounded-lg bg-surface-container-low/80 border border-outline-variant/60 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all duration-200" placeholder="Search courses, protocols, or settings..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<!-- Trailing Primary Action Badge -->
+<span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container/70 text-on-secondary-container font-label-md text-label-md font-semibold">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+          Role: Lecturer
+        </span>
+<!-- Trailing Icon Actions -->
+<button aria-label="Notifications" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 relative" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-bloom-evaluate"></span>
+</button>
+<button aria-label="Help" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">help</span>
+</button>
+<!-- Profile Avatar -->
+<div class="w-9 h-9 rounded-full overflow-hidden ring-2 ring-primary/20 ml-1 cursor-pointer">
+<img alt="Dr. Aisyah binti Rahman" class="w-full h-full object-cover" data-alt="Professional portrait of Dr. Aisyah binti Rahman, a Malaysian female engineering lecturer in her late 30s wearing a neat navy blazer and light-colored hijab, smiling warmly in a bright modern university office with soft cool-slate lighting and clean academic aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPpQFwLqNh5OrAscKBGEZT9BSaKNelV79Zte-xvNXwmHPEOpPBfTniRJ2bXX3NBrMoKjuzaAqi0StRIpc_mx5-0nzkzOv1zmFHRNxxetomeFHGs_IalNloD8MDTE8cAp0HP0bqTZvfP07z38-d8TKb147AkfaHdpne3Z1_ON3SBpXt-QfB5qI0AnymYSjGmLSsmKg2Sm8I-pXYClsewL6ePZfygbqklp4gPPnVOw0"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 p-6 lg:p-8 max-w-7xl w-full mx-auto">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary">Workspace &amp; AI Settings</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Manage your UniKL BMI lecturer profile, AI Content Studio defaults, accessibility, and PDPA compliance.</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg bg-secondary-container text-on-secondary-container font-label-md text-label-md" id="save-toast">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+            Settings saved
+          </span>
+<button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container hover:bg-unikl-royal text-on-primary font-label-lg text-label-lg shadow-sm transition-all duration-200" id="save-btn" onclick="handleSave()" type="button">
+<span class="material-symbols-outlined text-[18px]">save</span>
+            Save Changes
+          </button>
+</div>
+</div>
+<!-- 2-Column Settings Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Card 1: Profile & Institution -->
+<section class="glass-card rounded-xl p-6 flex flex-col gap-5">
+<div class="flex items-center justify-between border-b border-outline-variant/40 pb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">badge</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Profile &amp; Institution</h2>
+<p class="font-label-md text-label-md text-on-surface-variant">Academic identity &amp; regional preferences</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-primary font-label-sm text-label-sm">Verified Staff</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="sm:col-span-2">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Full Name</label>
+<input class="w-full px-3.5 py-2 rounded-lg bg-surface-container-lowest/85 border border-outline-variant font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary" type="text" value="Dr. Aisyah binti Rahman"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Staff ID</label>
+<input class="w-full px-3.5 py-2 rounded-lg bg-surface-container-low/80 border border-outline-variant/60 font-body-md text-body-md text-on-surface-variant cursor-not-allowed" readonly="" type="text" value="BMI-2019-042"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Timezone</label>
+<select class="w-full px-3.5 py-2 rounded-lg bg-surface-container-lowest/85 border border-outline-variant font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary">
+<option selected="">MYT UTC+8 (Kuala Lumpur)</option>
+<option>UTC+0 (GMT)</option>
+</select>
+</div>
+<div class="sm:col-span-2">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Institution</label>
+<input class="w-full px-3.5 py-2 rounded-lg bg-surface-container-lowest/85 border border-outline-variant font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary" type="text" value="UniKL British Malaysian Institute"/>
+</div>
+<div class="sm:col-span-2">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Programme</label>
+<input class="w-full px-3.5 py-2 rounded-lg bg-surface-container-lowest/85 border border-outline-variant font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary" type="text" value="IoT / Computer Engineering Technology"/>
+</div>
+<div class="sm:col-span-2">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Language Preference</label>
+<select class="w-full px-3.5 py-2 rounded-lg bg-surface-container-lowest/85 border border-outline-variant font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary">
+<option selected="">English with Bahasa Malaysia Glossary</option>
+<option>English (Technical Standard)</option>
+<option>Bahasa Malaysia</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Card 2: AI Content Studio Preferences -->
+<section class="glass-card rounded-xl p-6 flex flex-col gap-5">
+<div class="flex items-center justify-between border-b border-outline-variant/40 pb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[22px]">auto_awesome</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">AI Content Studio Preferences</h2>
+<p class="font-label-md text-label-md text-on-surface-variant">Pedagogical defaults &amp; Malaysian IoT context</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-bloom-apply/10 text-bloom-apply border border-bloom-apply/30 font-label-sm text-label-sm">NetClass AI</span>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Default Target Level -->
+<div class="flex items-center justify-between gap-4 py-2">
+<div>
+<p class="font-title-md text-title-md text-on-surface">Default Target Level</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Sets Bloom's Taxonomy depth for generated labs</p>
+</div>
+<div class="inline-flex rounded-lg bg-surface-container p-1 border border-outline-variant/50 shrink-0">
+<button class="level-btn px-3 py-1.5 rounded-md bg-primary-container text-on-primary font-label-md text-label-md transition-all" onclick="setLevel(this, 'bachelor')" type="button">Bachelor</button>
+<button class="level-btn px-3 py-1.5 rounded-md text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all" onclick="setLevel(this, 'diploma')" type="button">Diploma</button>
+</div>
+</div>
+<div class="border-t border-outline-variant/30"></div>
+<!-- Malaysian IoT Context Default -->
+<div class="flex items-center justify-between gap-4 py-1">
+<div>
+<p class="font-title-md text-title-md text-on-surface">Malaysian IoT Context Default</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Prioritise smart agriculture, palm-oil estates &amp; flood monitoring</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant/60 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/30 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+<!-- Mandatory Technical Accuracy Checklist -->
+<div class="flex items-center justify-between gap-4 py-1">
+<div>
+<p class="font-title-md text-title-md text-on-surface">Mandatory Technical Accuracy Checklist</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Require protocol &amp; pinout verification before publishing</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant/60 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/30 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+<!-- Auto-save drafts every 5s -->
+<div class="flex items-center justify-between gap-4 py-1">
+<div>
+<p class="font-title-md text-title-md text-on-surface">Auto-save drafts every 5s</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Syncs lecture notes &amp; Mermaid.js diagrams automatically</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant/60 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/30 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- Card 3: Appearance & Accessibility -->
+<section class="glass-card rounded-xl p-6 flex flex-col gap-5">
+<div class="flex items-center justify-between border-b border-outline-variant/40 pb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-[22px]">palette</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Appearance &amp; Accessibility</h2>
+<p class="font-label-md text-label-md text-on-surface-variant">Visual comfort &amp; WCAG 2.1 AA compliance</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-5">
+<!-- Theme Selector -->
+<div class="flex items-center justify-between gap-4">
+<div>
+<p class="font-title-md text-title-md text-on-surface">Theme Mode</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Cool-slate glassmorphism surface</p>
+</div>
+<div class="inline-flex rounded-lg bg-surface-container p-1 border border-outline-variant/50 shrink-0">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-primary-container text-on-primary font-label-md text-label-md" type="button">
+<span class="material-symbols-outlined text-[16px]">light_mode</span>
+                  Light
+                </button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-on-surface-variant hover:text-primary font-label-md text-label-md" type="button">
+<span class="material-symbols-outlined text-[16px]">dark_mode</span>
+                  Dark
+                </button>
+</div>
+</div>
+<!-- Glassmorphism Intensity -->
+<div>
+<div class="flex items-center justify-between mb-2">
+<p class="font-title-md text-title-md text-on-surface">Glassmorphism Intensity</p>
+<span class="font-label-md text-label-md text-primary font-semibold" id="glass-val">Balanced (16px blur)</span>
+</div>
+<input class="w-full accent-primary-container cursor-pointer" max="3" min="1" oninput="updateGlassLabel(this.value)" type="range" value="2"/>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant mt-1">
+<span>Subtle</span>
+<span>Balanced</span>
+<span>Frosted</span>
+</div>
+</div>
+<!-- High Contrast WCAG 2.1 AA -->
+<div class="flex items-center justify-between gap-4 pt-1 border-t border-outline-variant/30">
+<div>
+<p class="font-title-md text-title-md text-on-surface">High Contrast (WCAG 2.1 AA)</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Increases border &amp; text contrast for projector rooms</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant/60 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/30 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- Card 4: Data & PDPA Compliance -->
+<section class="glass-card rounded-xl p-6 flex flex-col justify-between gap-5">
+<div>
+<div class="flex items-center justify-between border-b border-outline-variant/40 pb-4 mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-secondary-container/70 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[22px]">shield_lock</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Data &amp; PDPA Compliance</h2>
+<p class="font-label-md text-label-md text-on-surface-variant">Malaysia Personal Data Protection Act 2010</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">PDPA Compliant</span>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low/90 border border-outline-variant/50 flex items-start gap-3">
+<span class="material-symbols-outlined text-[20px] text-secondary shrink-0 mt-0.5">privacy_tip</span>
+<div class="font-body-md text-body-md text-on-surface-variant">
+<p class="text-on-surface font-medium mb-1">Zero Student PII Sent to AI</p>
+<p>All curriculum authoring, quiz generation, and protocol simulations strictly adhere to the <strong class="text-on-surface">Malaysia Personal Data Protection Act 2010 (PDPA)</strong>. Student names, matric numbers, and assessment grades remain isolated within UniKL BMI's local institutional tenant.</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-outline-variant/30">
+<span class="font-label-md text-label-md text-on-surface-variant">Last backup: Today, 09:42 AM MYT</span>
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-lowest/80 hover:bg-surface-container border border-primary-container text-primary-container font-label-lg text-label-lg transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+              Export All Course Data (JSON/Markdown)
+            </button>
+</div>
+</section>
+</div>
+</main>
+</div>
+<script>
+    function setLevel(btn, level) {
+      document.querySelectorAll('.level-btn').forEach(el => {
+        el.classList.remove('bg-primary-container', 'text-on-primary');
+        el.classList.add('text-on-surface-variant');
+      });
+      btn.classList.add('bg-primary-container', 'text-on-primary');
+      btn.classList.remove('text-on-surface-variant');
+    }
+
+    function updateGlassLabel(val) {
+      const label = document.getElementById('glass-val');
+      if (val === '1') label.textContent = 'Subtle (8px blur)';
+      else if (val === '2') label.textContent = 'Balanced (16px blur)';
+      else label.textContent = 'Frosted (24px blur)';
+    }
+
+    function handleSave() {
+      const toast = document.getElementById('save-toast');
+      toast.classList.remove('hidden');
+      toast.classList.add('inline-flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('inline-flex');
+      }, 2500);
+    }
+  </script>
+</body></html>

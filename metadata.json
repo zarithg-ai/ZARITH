@@ -1,0 +1,8 @@
+{
+  "name": "IoT Teaching Studio — NetClass BMI",
+  "description": "AI-assisted IoT curriculum authoring, interactive MQTT broker simulation, Bloom-tagged question bank, rubric lab grading, and CLO analytics studio for UniKL BMI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

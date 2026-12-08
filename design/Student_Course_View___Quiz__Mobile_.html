@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NetClass BMI — Week 9: MQTT Fundamentals</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-container": "#86f2e4",
+            "error-container": "#ffdad6",
+            "on-primary": "#ffffff",
+            "outline-variant": "#c4c6d0",
+            "unikl-royal": "#1E3A8A",
+            "tertiary": "#261400",
+            "on-surface-variant": "#44474f",
+            "on-primary-fixed-variant": "#2d4674",
+            "on-error-container": "#93000a",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed-variant": "#653e00",
+            "on-tertiary-container": "#cf8400",
+            "on-secondary-container": "#006f66",
+            "surface-dim": "#cbdbf5",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#d3e4fe",
+            "surface-container-high": "#dce9ff",
+            "surface-bright": "#f8f9ff",
+            "primary-fixed": "#d8e2ff",
+            "on-error": "#ffffff",
+            "surface-container": "#e5eeff",
+            "on-surface": "#0b1c30",
+            "secondary-fixed": "#89f5e7",
+            "error": "#ba1a1a",
+            "tertiary-fixed-dim": "#ffb95f",
+            "surface-tint": "#465e8e",
+            "surface-variant": "#d3e4fe",
+            "tertiary-container": "#422700",
+            "on-background": "#0b1c30",
+            "inverse-on-surface": "#eaf1ff",
+            "tertiary-fixed": "#ffddb8",
+            "secondary": "#006a61",
+            "on-primary-fixed": "#001a41",
+            "on-tertiary-fixed": "#2a1700",
+            "secondary-fixed-dim": "#6bd8cb",
+            "on-secondary-fixed": "#00201d",
+            "on-secondary-fixed-variant": "#005049",
+            "primary-container": "#0f2c59",
+            "inverse-primary": "#aec7fd",
+            "outline": "#747780",
+            "bloom-analyse": "#7C3AED",
+            "bloom-apply": "#0D9488",
+            "background": "#f8f9ff",
+            "bloom-remember": "#64748B",
+            "bloom-create": "#DC2626",
+            "on-primary-container": "#7c94c8",
+            "primary": "#00173b",
+            "primary-fixed-dim": "#aec7fd",
+            "surface": "#f8f9ff",
+            "bloom-understand": "#0284C7",
+            "inverse-surface": "#213145",
+            "surface-container-low": "#eff4ff",
+            "surface-container-lowest": "#ffffff",
+            "bloom-evaluate": "#D97706"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "margin": "2rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Plus Jakarta Sans"],
+            "title-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "display-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .glass-surface {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+    .glass-elevated {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 32px -8px rgba(15, 44, 89, 0.12);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-gradient-to-br from-background via-surface-container-low to-surface-container min-h-screen text-on-surface pb-24 antialiased">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-4 h-16 sticky top-0 z-40 bg-surface-container-lowest/75 dark:bg-inverse-surface/80 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="flex items-center gap-3">
+<button aria-label="Open navigation menu" class="p-2 rounded-xl text-primary dark:text-inverse-primary hover:bg-surface-container dark:hover:bg-inverse-surface active:scale-95 transition-all duration-200" id="drawerToggleBtn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="text-title-lg font-title-lg text-primary dark:text-inverse-primary font-extrabold tracking-tight">NetClass BMI</span>
+</div>
+<!-- Desktop Nav Cluster (Hidden on Mobile) -->
+<nav class="hidden md:flex items-center gap-2">
+<a class="px-3 py-1.5 rounded-xl bg-primary-container text-on-primary-container text-label-lg font-label-lg font-bold" href="#">My Learning</a>
+<a class="px-3 py-1.5 rounded-xl text-on-surface-variant hover:bg-surface-container text-label-lg font-label-lg" href="#">Simulators</a>
+<a class="px-3 py-1.5 rounded-xl text-on-surface-variant hover:bg-surface-container text-label-lg font-label-lg" href="#">Quizzes</a>
+<a class="px-3 py-1.5 rounded-xl text-on-surface-variant hover:bg-surface-container text-label-lg font-label-lg" href="#">Labs</a>
+<a class="px-3 py-1.5 rounded-xl text-on-surface-variant hover:bg-surface-container text-label-lg font-label-lg" href="#">Progress</a>
+</nav>
+<button aria-label="Study Buddy AI" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary-container/70 text-on-secondary-container hover:bg-secondary-container active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">smart_toy</span>
+<span class="text-label-sm font-label-sm hidden sm:inline">Study Buddy</span>
+</button>
+</header>
+<!-- NavigationDrawer Overlay & Panel -->
+<div class="fixed inset-0 bg-primary/30 backdrop-blur-sm z-50 hidden transition-opacity" id="drawerBackdrop"></div>
+<aside class="fixed inset-y-0 left-0 w-72 z-50 flex flex-col p-4 gap-2 rounded-r-xl h-full bg-surface-container-lowest/90 dark:bg-inverse-surface/95 backdrop-blur-xl shadow-xl dark:shadow-none transform -translate-x-full transition-transform duration-300 ease-out" id="navigationDrawer">
+<div class="flex items-center justify-between pb-3 mb-2 border-b border-outline-variant/30">
+<div class="flex items-center gap-3">
+<img class="w-11 h-11 rounded-full object-cover ring-2 ring-primary-fixed" data-alt="Portrait of a young Malaysian male engineering student wearing a smart casual collared shirt in a bright modern university campus setting, soft natural daylight, clean academic-professional aesthetic with cool slate and navy blue tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmX8jLVZuQLTGtaB_55GnZSWEUbQn-T23A2c6z_4SJZFP3XqmUXhcvYb_5vgI1bVQFzuUPwfeq6dubBFFazXEcverZKBlhzEd_k4l17SEBp5e91KD52b-CNR7nB4WjbjXOzcYzx5V1F5v9LWj--eyRNwAtMW0x-CSgKwmr9ZjLy6DBUOm0rJ4Ic5_--_zUvMx3gC4ho-pUQp2FdVDEEI5xHU3mP3Po1F-yu0Q2p8Q"/>
+<div>
+<p class="text-title-md font-title-md text-on-surface font-bold">Haziq bin Ahmad</p>
+<p class="text-label-md font-label-md text-primary font-semibold">UniKL BMI</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">IoT Engineering Student</p>
+</div>
+</div>
+<button aria-label="Close navigation menu" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container" id="drawerCloseBtn" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<nav class="flex flex-col gap-1.5 flex-1">
+<a class="flex items-center gap-3 bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-xl px-4 py-3 font-semibold active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="text-body-md font-body-md">My Learning</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant px-4 py-3 rounded-xl hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">sensors</span>
+<span class="text-body-md font-body-md">Simulators</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant px-4 py-3 rounded-xl hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">quiz</span>
+<span class="text-body-md font-body-md">Quizzes</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant px-4 py-3 rounded-xl hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">science</span>
+<span class="text-body-md font-body-md">Labs</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant px-4 py-3 rounded-xl hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="text-body-md font-body-md">Progress</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant px-4 py-3 rounded-xl hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="text-body-md font-body-md">Study Buddy</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="max-w-3xl mx-auto px-4 pt-5 flex flex-col gap-5">
+<!-- Course Module Header & Progress -->
+<section class="glass-elevated rounded-xl p-5 flex flex-col gap-3">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm">BITE 2043 • IoT</span>
+<span class="px-2.5 py-1 rounded-full bg-bloom-understand/10 border border-bloom-understand/30 text-bloom-understand text-label-sm font-label-sm">Understand</span>
+</div>
+<span class="text-label-md font-label-md text-on-surface-variant">Year 2 • Haziq</span>
+</div>
+<div>
+<h1 class="text-headline-lg-mobile font-headline-lg-mobile text-primary">Week 9: MQTT Fundamentals</h1>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Publish-Subscribe architecture, Brokers, Topics &amp; QoS levels.</p>
+</div>
+<div class="pt-1">
+<div class="flex items-center justify-between mb-1.5">
+<span class="text-label-md font-label-md text-on-surface-variant">Module Progress</span>
+<span class="text-label-lg font-label-lg text-primary font-bold">72% complete</span>
+</div>
+<div class="w-full h-2.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary-container to-secondary rounded-full transition-all duration-500" style="width: 72%;"></div>
+</div>
+</div>
+</section>
+<!-- Card 1: Concise Lecture Notes with Malay / Simple English Toggle -->
+<section class="glass-surface rounded-xl p-5 flex flex-col gap-4">
+<div class="flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">menu_book</span>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Concise Lecture Notes</h2>
+</div>
+<!-- Language Toggle -->
+<div aria-label="Language toggle" class="inline-flex p-1 rounded-xl bg-surface-container-high/80" role="group">
+<button class="px-3 py-1.5 rounded-lg text-label-sm font-label-sm bg-primary-container text-on-primary shadow-sm transition-all" id="btnSimpleEnglish" type="button">
+            Simple English
+          </button>
+<button class="px-3 py-1.5 rounded-lg text-label-sm font-label-sm text-on-surface-variant hover:text-on-surface transition-all" id="btnMalay" type="button">
+            Bahasa Melayu
+          </button>
+</div>
+</div>
+<!-- Notes Body (Dynamic) -->
+<div class="flex flex-col gap-3" id="notesEnglish">
+<p class="text-body-md font-body-md text-on-surface">
+<strong>MQTT (Message Queuing Telemetry Transport)</strong> is a lightweight messaging protocol built for IoT devices with limited battery and bandwidth. Instead of devices talking directly to each other, they communicate through a central <strong>Broker</strong> using <strong>Topics</strong>.
+        </p>
+<div class="p-3.5 rounded-xl bg-tertiary-fixed/40 border border-tertiary-fixed-dim/40 flex items-start gap-3">
+<span class="material-symbols-outlined text-on-tertiary-container mt-0.5">lightbulb</span>
+<div>
+<p class="text-label-md font-label-md text-on-tertiary-fixed font-bold">Real-World Analogy: YouTube Channel</p>
+<p class="text-body-md font-body-md text-on-tertiary-fixed-variant mt-0.5">
+              Think of a sensor as a YouTuber (<strong>Publisher</strong>) uploading videos to a channel (<strong>Topic</strong>). Your phone app is a <strong>Subscriber</strong>. YouTube's server (<strong>Broker</strong>) delivers the video only to people who subscribed to that channel!
+            </p>
+</div>
+</div>
+</div>
+<div class="hidden flex-col gap-3" id="notesMalay">
+<p class="text-body-md font-body-md text-on-surface">
+<strong>MQTT</strong> ialah protokol penghantaran mesej yang sangat ringan untuk peranti IoT yang mempunyai bateri dan internet terhad. Peranti tidak berhubung terus sesama sendiri, sebaliknya melalui satu pusat dipanggil <strong>Broker</strong> menggunakan <strong>Topik</strong>.
+        </p>
+<div class="p-3.5 rounded-xl bg-tertiary-fixed/40 border border-tertiary-fixed-dim/40 flex items-start gap-3">
+<span class="material-symbols-outlined text-on-tertiary-container mt-0.5">lightbulb</span>
+<div>
+<p class="text-label-md font-label-md text-on-tertiary-fixed font-bold">Analogi Mudah: Saluran YouTube</p>
+<p class="text-body-md font-body-md text-on-tertiary-fixed-variant mt-0.5">
+              Bayangkan sensor sebagai YouTuber (<strong>Publisher</strong>) yang memuat naik video ke saluran tertentu (<strong>Topic</strong>). Aplikasi telefon anda ialah <strong>Subscriber</strong>. Pelayan YouTube (<strong>Broker</strong>) hanya menghantar video kepada mereka yang melanggan saluran itu!
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Card 2: Embedded Interactive Simulator Card -->
+<section class="glass-elevated rounded-xl p-5 flex flex-col gap-4 relative overflow-hidden">
+<div class="flex items-start justify-between gap-3">
+<div>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-bloom-apply/10 border border-bloom-apply/30 text-bloom-apply text-label-sm font-label-sm mb-2">
+<span class="material-symbols-outlined text-[14px]">sensors</span>
+            Interactive Lab
+          </span>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Try MQTT QoS 2 Network Drop</h2>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">
+            Simulate packet loss during the 4-way handshake and observe how QoS 2 guarantees <em>exactly-once</em> delivery.
+          </p>
+</div>
+</div>
+<!-- Mini Visual Handshake Preview -->
+<div class="p-3.5 rounded-xl bg-surface-container-low/90 border border-outline-variant/40 flex items-center justify-between gap-2 text-center">
+<div class="flex flex-col items-center gap-1">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">router</span>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface">Client</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1 px-2">
+<div class="w-full flex items-center justify-between text-label-sm font-label-sm text-primary font-semibold">
+<span>PUBLISH</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</div>
+<div class="w-full h-0.5 bg-primary/30 relative">
+<div class="absolute right-1/3 -top-1.5 w-3 h-3 rounded-full bg-error animate-pulse" title="Simulated Packet Drop"></div>
+</div>
+<div class="w-full flex items-center justify-between text-label-sm font-label-sm text-error font-semibold">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span>PUBREC (Dropped!)</span>
+</div>
+</div>
+<div class="flex flex-col items-center gap-1">
+<div class="w-10 h-10 rounded-lg bg-secondary text-on-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">dns</span>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface">Broker</span>
+</div>
+</div>
+<button class="w-full py-3 px-4 rounded-xl bg-primary-container hover:bg-unikl-royal text-on-primary text-label-lg font-label-lg font-semibold flex items-center justify-center gap-2 shadow-sm active:scale-98 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">play_circle</span>
+<span>Launch Simulator</span>
+</button>
+</section>
+<!-- Card 3: Quick Practice Quiz Card -->
+<section class="glass-surface rounded-xl p-5 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">quiz</span>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Quick Practice Quiz</h2>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-highest text-primary text-label-sm font-label-sm font-bold">Question 4 of 10</span>
+</div>
+<p class="text-title-md font-title-md text-on-surface">
+        What happens when MQTT QoS 2 loses a <code class="px-1.5 py-0.5 rounded bg-surface-container-high text-primary text-body-md font-mono">PUBREC</code> packet?
+      </p>
+<!-- 4 Selectable Option Pills -->
+<div class="flex flex-col gap-2.5" id="quizOptions">
+<button class="quiz-option w-full text-left px-4 py-3 rounded-xl bg-surface-container-lowest/85 border border-outline-variant/60 text-body-md font-body-md text-on-surface hover:bg-surface-container active:scale-98 transition-all flex items-center justify-between gap-3" data-correct="false" type="button">
+<span>A. The message is permanently discarded by the broker.</span>
+<span class="material-symbols-outlined text-[20px] text-outline-variant option-icon">radio_button_unchecked</span>
+</button>
+<button class="quiz-option w-full text-left px-4 py-3 rounded-xl bg-secondary-container/50 border-2 border-secondary text-body-md font-body-md text-on-surface font-semibold active:scale-98 transition-all flex items-center justify-between gap-3" data-correct="true" type="button">
+<span>B. The sender retransmits PUBLISH with DUP=1 until PUBREC is received.</span>
+<span class="material-symbols-outlined text-[20px] text-secondary option-icon" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</button>
+<button class="quiz-option w-full text-left px-4 py-3 rounded-xl bg-surface-container-lowest/85 border border-outline-variant/60 text-body-md font-body-md text-on-surface hover:bg-surface-container active:scale-98 transition-all flex items-center justify-between gap-3" data-correct="false" type="button">
+<span>C. The connection is immediately closed by the client.</span>
+<span class="material-symbols-outlined text-[20px] text-outline-variant option-icon">radio_button_unchecked</span>
+</button>
+<button class="quiz-option w-full text-left px-4 py-3 rounded-xl bg-surface-container-lowest/85 border border-outline-variant/60 text-body-md font-body-md text-on-surface hover:bg-surface-container active:scale-98 transition-all flex items-center justify-between gap-3" data-correct="false" type="button">
+<span>D. QoS 2 automatically downgrades to QoS 0.</span>
+<span class="material-symbols-outlined text-[20px] text-outline-variant option-icon">radio_button_unchecked</span>
+</button>
+</div>
+<!-- Instant Feedback Banner -->
+<div class="p-3.5 rounded-xl bg-secondary-container/60 border border-secondary/40 flex items-start gap-2.5" id="quizFeedback">
+<span class="material-symbols-outlined text-on-secondary-container text-[20px] mt-0.5" style="font-variation-settings: 'FILL' 1;">verified</span>
+<p class="text-body-md font-body-md text-on-secondary-container">
+<strong>Correct!</strong> The broker retransmits or the sender resends <code class="font-mono text-label-md">PUBLISH (DUP=1)</code> after timeout so no message is lost.
+        </p>
+</div>
+<button class="w-full py-3 px-4 rounded-xl bg-primary-container hover:bg-unikl-royal text-on-primary text-label-lg font-label-lg font-semibold flex items-center justify-center gap-2 shadow-sm active:scale-98 transition-all duration-200" type="button">
+<span>Next Question</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 rounded-t-xl bg-surface-container-lowest/85 dark:bg-inverse-surface/90 backdrop-blur-lg shadow-lg dark:shadow-none">
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-xl px-3 py-1.5 active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="text-label-sm font-label-sm mt-0.5">My Learning</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]">sensors</span>
+<span class="text-label-sm font-label-sm mt-0.5">Simulators</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]">quiz</span>
+<span class="text-label-sm font-label-sm mt-0.5">Quizzes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]">science</span>
+<span class="text-label-sm font-label-sm mt-0.5">Labs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]">trending_up</span>
+<span class="text-label-sm font-label-sm mt-0.5">Progress</span>
+</a>
+</nav>
+<script>
+    // Navigation Drawer Toggle
+    const drawerToggleBtn = document.getElementById('drawerToggleBtn');
+    const drawerCloseBtn = document.getElementById('drawerCloseBtn');
+    const navigationDrawer = document.getElementById('navigationDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+    function openDrawer() {
+      navigationDrawer.classList.remove('-translate-x-full');
+      drawerBackdrop.classList.remove('hidden');
+    }
+
+    function closeDrawer() {
+      navigationDrawer.classList.add('-translate-x-full');
+      drawerBackdrop.classList.add('hidden');
+    }
+
+    drawerToggleBtn.addEventListener('click', openDrawer);
+    drawerCloseBtn.addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
+
+    // Language Toggle (Simple English / Bahasa Melayu)
+    const btnSimpleEnglish = document.getElementById('btnSimpleEnglish');
+    const btnMalay = document.getElementById('btnMalay');
+    const notesEnglish = document.getElementById('notesEnglish');
+    const notesMalay = document.getElementById('notesMalay');
+
+    btnSimpleEnglish.addEventListener('click', () => {
+      notesEnglish.classList.remove('hidden');
+      notesEnglish.classList.add('flex');
+      notesMalay.classList.add('hidden');
+      notesMalay.classList.remove('flex');
+
+      btnSimpleEnglish.classList.add('bg-primary-container', 'text-on-primary', 'shadow-sm');
+      btnSimpleEnglish.classList.remove('text-on-surface-variant');
+      btnMalay.classList.remove('bg-primary-container', 'text-on-primary', 'shadow-sm');
+      btnMalay.classList.add('text-on-surface-variant');
+    });
+
+    btnMalay.addEventListener('click', () => {
+      notesMalay.classList.remove('hidden');
+      notesMalay.classList.add('flex');
+      notesEnglish.classList.add('hidden');
+      notesEnglish.classList.remove('flex');
+
+      btnMalay.classList.add('bg-primary-container', 'text-on-primary', 'shadow-sm');
+      btnMalay.classList.remove('text-on-surface-variant');
+      btnSimpleEnglish.classList.remove('bg-primary-container', 'text-on-primary', 'shadow-sm');
+      btnSimpleEnglish.classList.add('text-on-surface-variant');
+    });
+
+    // Interactive Quiz Option Selection
+    const quizOptions = document.querySelectorAll('.quiz-option');
+    const quizFeedback = document.getElementById('quizFeedback');
+
+    quizOptions.forEach(option => {
+      option.addEventListener('click', () => {
+        quizOptions.forEach(opt => {
+          opt.classList.remove('bg-secondary-container/50', 'border-2', 'border-secondary', 'font-semibold', 'bg-error-container/50', 'border-error');
+          opt.classList.add('bg-surface-container-lowest/85', 'border', 'border-outline-variant/60');
+          const icon = opt.querySelector('.option-icon');
+          icon.textContent = 'radio_button_unchecked';
+          icon.style.fontVariationSettings = "'FILL' 0";
+          icon.classList.remove('text-secondary', 'text-error');
+          icon.classList.add('text-outline-variant');
+        });
+
+        const isCorrect = option.getAttribute('data-correct') === 'true';
+        const icon = option.querySelector('.option-icon');
+        option.classList.remove('bg-surface-container-lowest/85', 'border-outline-variant/60');
+
+        if (isCorrect) {
+          option.classList.add('bg-secondary-container/50', 'border-2', 'border-secondary', 'font-semibold');
+          icon.textContent = 'check_circle';
+          icon.style.fontVariationSettings = "'FILL' 1";
+          icon.classList.remove('text-outline-variant');
+          icon.classList.add('text-secondary');
+
+          quizFeedback.className = 'p-3.5 rounded-xl bg-secondary-container/60 border border-secondary/40 flex items-start gap-2.5';
+          quizFeedback.innerHTML = `
+            <span class="material-symbols-outlined text-on-secondary-container text-[20px] mt-0.5" style="font-variation-settings: 'FILL' 1;">verified</span>
+            <p class="text-body-md font-body-md text-on-secondary-container">
+              <strong>Correct!</strong> The broker retransmits or the sender resends <code class="font-mono text-label-md">PUBLISH (DUP=1)</code> after timeout so no message is lost.
+            </p>
+          `;
+        } else {
+          option.classList.add('bg-error-container/50', 'border-2', 'border-error', 'font-semibold');
+          icon.textContent = 'cancel';
+          icon.style.fontVariationSettings = "'FILL' 1";
+          icon.classList.remove('text-outline-variant');
+          icon.classList.add('text-error');
+
+          quizFeedback.className = 'p-3.5 rounded-xl bg-error-container/60 border border-error/40 flex items-start gap-2.5';
+          quizFeedback.innerHTML = `
+            <span class="material-symbols-outlined text-on-error-container text-[20px] mt-0.5" style="font-variation-settings: 'FILL' 1;">error</span>
+            <p class="text-body-md font-body-md text-on-error-container">
+              <strong>Not quite.</strong> In QoS 2, the sender stores the message and retransmits <code class="font-mono text-label-md">PUBLISH (DUP=1)</code> until <code class="font-mono text-label-md">PUBREC</code> arrives.
+            </p>
+          `;
+        }
+      });
+    });
+  </script>
+</body></html>

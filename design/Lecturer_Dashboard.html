@@ -1,0 +1,539 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>IoT Teaching Studio — Lecturer Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-container": "#86f2e4",
+            "error-container": "#ffdad6",
+            "on-primary": "#ffffff",
+            "outline-variant": "#c4c6d0",
+            "unikl-royal": "#1E3A8A",
+            "tertiary": "#261400",
+            "on-surface-variant": "#44474f",
+            "on-primary-fixed-variant": "#2d4674",
+            "on-error-container": "#93000a",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed-variant": "#653e00",
+            "on-tertiary-container": "#cf8400",
+            "on-secondary-container": "#006f66",
+            "surface-dim": "#cbdbf5",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#d3e4fe",
+            "surface-container-high": "#dce9ff",
+            "surface-bright": "#f8f9ff",
+            "primary-fixed": "#d8e2ff",
+            "on-error": "#ffffff",
+            "surface-container": "#e5eeff",
+            "on-surface": "#0b1c30",
+            "secondary-fixed": "#89f5e7",
+            "error": "#ba1a1a",
+            "tertiary-fixed-dim": "#ffb95f",
+            "surface-tint": "#465e8e",
+            "surface-variant": "#d3e4fe",
+            "tertiary-container": "#422700",
+            "on-background": "#0b1c30",
+            "inverse-on-surface": "#eaf1ff",
+            "tertiary-fixed": "#ffddb8",
+            "secondary": "#006a61",
+            "on-primary-fixed": "#001a41",
+            "on-tertiary-fixed": "#2a1700",
+            "secondary-fixed-dim": "#6bd8cb",
+            "on-secondary-fixed": "#00201d",
+            "on-secondary-fixed-variant": "#005049",
+            "primary-container": "#0f2c59",
+            "inverse-primary": "#aec7fd",
+            "outline": "#747780",
+            "bloom-analyse": "#7C3AED",
+            "bloom-apply": "#0D9488",
+            "background": "#f8f9ff",
+            "bloom-remember": "#64748B",
+            "bloom-create": "#DC2626",
+            "on-primary-container": "#7c94c8",
+            "primary": "#00173b",
+            "primary-fixed-dim": "#aec7fd",
+            "surface": "#f8f9ff",
+            "bloom-understand": "#0284C7",
+            "inverse-surface": "#213145",
+            "surface-container-low": "#eff4ff",
+            "surface-container-lowest": "#ffffff",
+            "bloom-evaluate": "#D97706"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "margin": "2rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Plus Jakarta Sans"],
+            "title-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "display-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 12px 32px -8px rgba(15, 44, 89, 0.08);
+    }
+    .glass-card-elevated {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 32px -8px rgba(15, 44, 89, 0.12);
+    }
+    .glass-card-hover {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .glass-card-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 16px 36px -8px rgba(15, 44, 89, 0.14);
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-gradient-to-br from-surface via-surface-container-low to-surface-container-high text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed" data-stitch-vh="min-h-[1024px]===min-h-screen" data-mode="connect">
+<div class="flex min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- SideNavBar (Desktop Rail) -->
+<aside class="hidden lg:flex flex-col justify-between sticky top-0 h-[1024px] w-64 shrink-0 bg-surface-container-lowest/75 dark:bg-inverse-surface/75 backdrop-blur-md border-r border-outline-variant/40 dark:border-outline/30 shadow-sm dark:shadow-none py-6 px-4 z-30" data-stitch-vh="h-[1024px]===h-screen">
+<div>
+<!-- Brand Anchor -->
+<div class="px-3 mb-6">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-on-primary" data-icon="hub">hub</span>
+</div>
+<div>
+<span class="block text-title-lg font-title-lg font-bold tracking-tight text-primary dark:text-inverse-primary">IoT Teaching Studio</span>
+<span class="block text-label-sm font-label-sm text-on-surface-variant">NetClass BMI</span>
+</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Main Navigation" class="space-y-1">
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-label-lg font-label-lg text-primary dark:text-inverse-primary font-bold border-l-4 border-primary dark:border-inverse-primary pl-3 bg-surface-container/60 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span>My Courses</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span>AI Content Studio</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="memory">memory</span>
+<span>Simulator Library</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="quiz">quiz</span>
+<span>Question Bank</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="science">science</span>
+<span class="">Assignments &amp; Labs</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="">Analytics</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Lecturer Profile Footer -->
+<div class="pt-4 mt-4 border-t border-outline-variant/40">
+<div class="flex items-center gap-3 px-2 py-2 rounded-xl bg-surface-container-low/70">
+<img class="w-10 h-10 rounded-full object-cover ring-2 ring-primary-fixed" data-alt="Portrait of a confident Malaysian female engineering lecturer in her late 30s wearing a neat navy blazer and hijab, smiling warmly in a bright modern university office with soft cool-slate and glassmorphic ambient lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAq7NfH2PYXlxYlGKi-WC5d5dgebVZIZwCmUfpK8KSgrwPQ43cXCTY8kX-NP0QJWCsLjKGL_3xYTFj-F_-rRkEKXOM4qUPn7RGq6JpeGlMh5i-yOuNtwsYIGwTqHQxIQEtLLMhJeGR6ePU0pjP9Ni3jZ_S7QmLrOZf984NdOBZLocafzDzGXNbQuwi67J01jA9iltpgWn04CgC8uGQ2PusLP0DxDc6gl7KeYitkGgc">
+<div class="min-w-0">
+<p class="text-label-lg font-label-lg font-semibold text-on-surface truncate">Dr. Aisyah binti Rahman</p>
+<p class="text-label-md font-label-md text-on-surface-variant truncate">Lecturer • UniKL BMI</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-6 py-3 bg-surface-container-lowest/80 dark:bg-inverse-surface/80 backdrop-blur-md shadow-sm dark:shadow-none">
+<!-- Left: Mobile Brand + Search Bar -->
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<button aria-label="Open menu" class="lg:hidden p-2 rounded-lg text-primary hover:bg-surface-container transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<span class="lg:hidden text-title-lg font-title-lg font-bold tracking-tight text-primary">IoT Teaching Studio</span>
+<div class="relative hidden sm:block w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-xl bg-surface-container-lowest/85 border border-outline-variant/60 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" placeholder="Search topics, CLOs, simulators, or students..." type="text">
+</div>
+</div>
+<!-- Right: Role Switcher, Notifications, Help, Avatar -->
+<div class="flex items-center gap-3">
+<!-- Role Switcher -->
+<div class="relative" id="role-switcher-wrapper">
+<button class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-fixed/70 hover:bg-primary-fixed text-on-primary-fixed text-label-lg font-label-lg font-semibold transition-all duration-200" id="role-switcher-btn" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="badge">badge</span>
+<span id="role-label">Role: Lecturer</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="expand_more">expand_more</span>
+</button>
+<div class="hidden absolute right-0 mt-2 w-48 rounded-xl glass-card-elevated py-1.5 z-50" id="role-dropdown">
+<button class="role-option w-full text-left px-4 py-2 text-label-lg font-label-lg text-primary font-semibold bg-surface-container/60 flex items-center justify-between" data-role="Lecturer" type="button">
+<span>Lecturer</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="check">check</span>
+</button>
+<button class="role-option w-full text-left px-4 py-2 text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container/60 flex items-center justify-between" data-role="Student" type="button">
+<span>Student</span>
+</button>
+<button class="role-option w-full text-left px-4 py-2 text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container/60 flex items-center justify-between" data-role="Coordinator" type="button">
+<span>Coordinator</span>
+</button>
+</div>
+</div>
+<button aria-label="Notifications" class="relative p-2 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-primary transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-bloom-create"></span>
+</button>
+<button aria-label="Help" class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-primary transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<img class="w-9 h-9 rounded-full object-cover ring-2 ring-primary-fixed hidden sm:block" data-alt="Portrait of Dr. Aisyah binti Rahman, a Malaysian female university lecturer in a crisp navy blazer, bright modern academic light-mode aesthetic with soft cool-slate background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCU_S4qwvgO5XOxoev5Yc2n3mtN81enK-jIW6vKBstZGRng2cx2RNbXu_oUg8zCxpq8BzQjvxYninJj41BQ98ApjBmqsMGRmkN5jcv6KopsU2DSCQRUyrQ_jlzL4AUNCf2g4bXUFuG1ymgqtYpQhFEtAiKNBKz3uQFfrN59OmUDtZ8M0uMGE5jM9r21t5vvvewb34JZUQo3GYlscdtF83KltCy0EYAiniV_WeM1mvc">
+</div>
+</header>
+<!-- Dashboard Canvas -->
+<main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+<!-- Top Section: Welcome Header + Quick-Generate Lesson Pack CTA -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+<!-- Welcome Header -->
+<div class="lg:col-span-7 glass-card rounded-xl p-6 flex flex-col justify-between">
+<div class="">
+<div class="flex flex-wrap items-center gap-2 mb-3">
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed/80 text-on-primary-fixed text-label-sm font-label-sm uppercase">Semester 2 • 2025/2026</span>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container/70 text-on-secondary-container text-label-sm font-label-sm">UniKL BMI • NetClass</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Welcome back, Dr. Aisyah</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-1.5">
+                Your ITT-302 Connectivity &amp; Networks for IoT cohort has <span class="font-semibold text-on-surface">3 AI-generated drafts</span> ready for review and <span class="font-semibold text-bloom-create">2 topic alerts</span> requiring attention.
+              </p>
+</div>
+<div class="grid grid-cols-3 gap-3 mt-6 pt-4 border-t border-outline-variant/30">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Active Students</p>
+<p class="font-headline-md text-headline-md text-primary mt-0.5">84</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Avg. Quiz Score</p>
+<p class="font-headline-md text-headline-md text-secondary mt-0.5">78.4%</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">CLO Attainment</p>
+<p class="font-headline-md text-headline-md text-unikl-royal mt-0.5">82%</p>
+</div>
+</div>
+</div>
+<!-- Quick-Generate Lesson Pack CTA Card -->
+<div class="lg:col-span-5 glass-card-elevated glass-card-hover rounded-xl p-6 flex flex-col justify-between relative overflow-hidden">
+<div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-primary-fixed/50 blur-2xl pointer-events-none"></div>
+<div>
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-bloom-apply/10 border border-bloom-apply/30 text-bloom-apply text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[14px]" data-icon="auto_awesome">auto_awesome</span>
+                  AI Studio Ready
+                </span>
+<span class="text-label-md font-label-md text-on-surface-variant">Week 9 • Topic 3.3</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Quick-Generate Lesson Pack</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1.5">
+                Generate aligned slides, MQTT broker lab sheet, and Bloom-tagged quiz for <span class="font-semibold text-on-surface">Week 9: MQTT Fundamentals (Topic 3.3)</span>.
+              </p>
+</div>
+<div class="mt-5 flex flex-wrap items-center gap-3">
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary-container hover:bg-unikl-royal text-on-primary text-label-lg font-label-lg font-semibold shadow-sm transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="bolt">bolt</span>
+<span>Generate Week 9 Pack</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-surface-container-lowest/80 border border-primary-container/30 text-primary-container hover:bg-surface-container text-label-lg font-label-lg font-medium transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="tune">tune</span>
+<span>Configure</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Middle Grid: Drafts Awaiting Review | Upcoming Sessions | Class Alerts -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- (1) Drafts Awaiting Review -->
+<div class="lg:col-span-5 glass-card rounded-xl p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="rate_review">rate_review</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Drafts Awaiting Review</h2>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-bloom-evaluate/15 text-bloom-evaluate border border-bloom-evaluate/30 text-label-sm font-label-sm">3 Pending</span>
+</div>
+<div class="space-y-3">
+<!-- Draft Item 1: Lesson Plan -->
+<div class="p-3.5 rounded-xl bg-surface-container-lowest/75 border border-outline-variant/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="min-w-0">
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="font-title-md text-title-md text-on-surface">Lesson Plan: Topic 3.2</span>
+<span class="px-2 py-0.5 rounded-full bg-bloom-evaluate/10 border border-bloom-evaluate/30 text-bloom-evaluate text-label-sm font-label-sm">AI-generated, please review</span>
+</div>
+<p class="text-label-md font-label-md text-on-surface-variant">HTTP/REST vs CoAP • 2-Hour Lecture</p>
+</div>
+<button class="approve-btn shrink-0 px-3 py-1.5 rounded-lg bg-primary-container hover:bg-unikl-royal text-on-primary text-label-md font-label-md font-semibold transition-all" type="button">
+                    Approve &amp; Publish
+                  </button>
+</div>
+<!-- Draft Item 2: Slides -->
+<div class="p-3.5 rounded-xl bg-surface-container-lowest/75 border border-outline-variant/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="min-w-0">
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="font-title-md text-title-md text-on-surface">Lecture Slides: Topic 3.2</span>
+<span class="px-2 py-0.5 rounded-full bg-bloom-evaluate/10 border border-bloom-evaluate/30 text-bloom-evaluate text-label-sm font-label-sm">AI-generated, please review</span>
+</div>
+<p class="text-label-md font-label-md text-on-surface-variant">24 Slides • Includes Mermaid Sequence</p>
+</div>
+<button class="approve-btn shrink-0 px-3 py-1.5 rounded-lg bg-primary-container hover:bg-unikl-royal text-on-primary text-label-md font-label-md font-semibold transition-all" type="button">
+                    Approve &amp; Publish
+                  </button>
+</div>
+<!-- Draft Item 3: Quiz -->
+<div class="p-3.5 rounded-xl bg-surface-container-lowest/75 border border-outline-variant/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="min-w-0">
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="font-title-md text-title-md text-on-surface">Formative Quiz: Week 8</span>
+<span class="px-2 py-0.5 rounded-full bg-bloom-evaluate/10 border border-bloom-evaluate/30 text-bloom-evaluate text-label-sm font-label-sm">AI-generated, please review</span>
+</div>
+<p class="text-label-md font-label-md text-on-surface-variant">10 MCQs • Bloom: Understand &amp; Apply</p>
+</div>
+<button class="approve-btn shrink-0 px-3 py-1.5 rounded-lg bg-primary-container hover:bg-unikl-royal text-on-primary text-label-md font-label-md font-semibold transition-all" type="button">
+                    Approve &amp; Publish
+                  </button>
+</div>
+</div>
+</div>
+</div>
+<!-- (2) Upcoming Sessions -->
+<div class="lg:col-span-4 glass-card rounded-xl p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="calendar_today">calendar_today</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Upcoming Sessions</h2>
+</div>
+<span class="text-label-md font-label-md text-on-surface-variant">This Week</span>
+</div>
+<div class="space-y-3">
+<div class="p-4 rounded-xl bg-surface-container-lowest/80 border-l-4 border-unikl-royal shadow-sm">
+<div class="flex items-center justify-between mb-1">
+<span class="px-2 py-0.5 rounded-md bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm">ITT-302 • Bachelor</span>
+<span class="text-label-md font-label-md font-semibold text-unikl-royal">Today, 10:00 AM</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Connectivity &amp; Networks for IoT</h3>
+<p class="text-label-md font-label-md text-on-surface-variant mt-1 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+<span>IoT Lab 2, Level 3 • 42 Students</span>
+</p>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-lowest/70 border-l-4 border-secondary">
+<div class="flex items-center justify-between mb-1">
+<span class="px-2 py-0.5 rounded-md bg-secondary-container text-on-secondary-container text-label-sm font-label-sm">ITT-302 • Diploma</span>
+<span class="text-label-md font-label-md font-semibold text-secondary">Thu, 2:30 PM</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Connectivity &amp; Networks for IoT</h3>
+<p class="text-label-md font-label-md text-on-surface-variant mt-1 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]" data-icon="videocam">videocam</span>
+<span>Hybrid • NetClass Live + Room B204</span>
+</p>
+</div>
+</div>
+</div>
+<a class="mt-4 inline-flex items-center gap-1 text-label-lg font-label-lg text-unikl-royal hover:underline" href="#">
+<span>View full timetable</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<!-- (3) Class Alerts -->
+<div class="lg:col-span-3 glass-card rounded-xl p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-bloom-create" data-icon="warning">warning</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Class Alerts</h2>
+</div>
+</div>
+<div class="space-y-3">
+<div class="p-3.5 rounded-xl bg-error-container/50 border border-error/20">
+<div class="flex items-center justify-between mb-1">
+<span class="text-label-sm font-label-sm text-on-error-container uppercase">Students at Risk</span>
+<span class="font-title-md text-title-md text-error font-bold">5</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant">Scored below 50% in consecutive lab quizzes.</p>
+</div>
+<div class="p-3.5 rounded-xl bg-surface-container-lowest/80 border border-outline-variant/40">
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase mb-2">Most-Missed Topics</p>
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="text-label-lg font-label-lg text-on-surface">Subnetting VLSM</span>
+<span class="px-2 py-0.5 rounded-full bg-bloom-create/10 text-bloom-create text-label-sm font-label-sm">41% avg</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-label-lg font-label-lg text-on-surface">MQTT QoS 2</span>
+<span class="px-2 py-0.5 rounded-full bg-bloom-evaluate/15 text-bloom-evaluate text-label-sm font-label-sm">54% avg</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<button class="mt-4 w-full py-2 rounded-xl bg-surface-container-lowest/85 border border-outline-variant text-primary text-label-lg font-label-lg font-semibold hover:bg-surface-container transition-all" type="button">
+              Send Remedial Pack
+            </button>
+</div>
+</section>
+<!-- Bottom Section: Topic-Level Analytics & CLO Attainment -->
+<section class="glass-card rounded-xl p-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Topic-Level Analytics</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Class quiz averages across ITT-302 modules and Course Learning Outcome (CLO) attainment</p>
+</div>
+<!-- CLO Attainment Summary Chips (CLO1 - CLO5) -->
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-3 py-1 rounded-full bg-bloom-remember/10 border border-bloom-remember/30 text-bloom-remember text-label-sm font-label-sm">CLO1: 86%</span>
+<span class="px-3 py-1 rounded-full bg-bloom-understand/10 border border-bloom-understand/30 text-bloom-understand text-label-sm font-label-sm">CLO2: 81%</span>
+<span class="px-3 py-1 rounded-full bg-bloom-apply/10 border border-bloom-apply/30 text-bloom-apply text-label-sm font-label-sm">CLO3: 74%</span>
+<span class="px-3 py-1 rounded-full bg-bloom-analyse/10 border border-bloom-analyse/30 text-bloom-analyse text-label-sm font-label-sm">CLO4: 79%</span>
+<span class="px-3 py-1 rounded-full bg-bloom-evaluate/10 border border-bloom-evaluate/30 text-bloom-evaluate text-label-sm font-label-sm">CLO5: 84%</span>
+</div>
+</div>
+<!-- Clean Bar Chart -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+<!-- Module 1 -->
+<div class="p-4 rounded-xl bg-surface-container-lowest/75 border border-outline-variant/40">
+<div class="flex items-center justify-between mb-2">
+<span class="font-title-md text-title-md text-on-surface">Module 1: Networking Protocols</span>
+<span class="font-title-lg text-title-lg text-unikl-royal font-bold">84%</span>
+</div>
+<div class="w-full h-3 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full rounded-full bg-unikl-royal" style="width: 84%;"></div>
+</div>
+<p class="text-label-md font-label-md text-on-surface-variant mt-2">OSI Model, TCP/UDP, IP Addressing</p>
+</div>
+<!-- Module 2 -->
+<div class="p-4 rounded-xl bg-surface-container-lowest/75 border border-outline-variant/40">
+<div class="flex items-center justify-between mb-2">
+<span class="font-title-md text-title-md text-on-surface">Module 2: Data Link &amp; Network</span>
+<span class="font-title-lg text-title-lg text-bloom-evaluate font-bold">69%</span>
+</div>
+<div class="w-full h-3 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full rounded-full bg-bloom-evaluate" style="width: 69%;"></div>
+</div>
+<p class="text-label-md font-label-md text-on-surface-variant mt-2">MAC, VLANs, Subnetting VLSM</p>
+</div>
+<!-- Module 3 -->
+<div class="p-4 rounded-xl bg-surface-container-lowest/75 border border-outline-variant/40">
+<div class="flex items-center justify-between mb-2">
+<span class="font-title-md text-title-md text-on-surface">Module 3: HTTP &amp; MQTT</span>
+<span class="font-title-lg text-title-lg text-bloom-apply font-bold">82%</span>
+</div>
+<div class="w-full h-3 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full rounded-full bg-bloom-apply" style="width: 82%;"></div>
+</div>
+<p class="text-label-md font-label-md text-on-surface-variant mt-2">REST APIs, CoAP, MQTT Brokers &amp; QoS</p>
+</div>
+</div>
+</section>
+</main>
+</div>
+</div>
+<script>
+    // Role Switcher Interaction
+    const roleBtn = document.getElementById('role-switcher-btn');
+    const roleDropdown = document.getElementById('role-dropdown');
+    const roleLabel = document.getElementById('role-label');
+    const roleOptions = document.querySelectorAll('.role-option');
+
+    roleBtn.addEventListener('click', () => {
+      roleDropdown.classList.toggle('hidden');
+    });
+
+    roleOptions.forEach(option => {
+      option.addEventListener('click', () => {
+        const selected = option.getAttribute('data-role');
+        roleLabel.textContent = `Role: ${selected}`;
+        roleDropdown.classList.add('hidden');
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!document.getElementById('role-switcher-wrapper').contains(e.target)) {
+        roleDropdown.classList.add('hidden');
+      }
+    });
+
+    // Approve & Publish Button Micro-interaction
+    document.querySelectorAll('.approve-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.textContent = 'Published';
+        btn.classList.remove('bg-primary-container', 'hover:bg-unikl-royal', 'text-on-primary');
+        btn.classList.add('bg-secondary-container', 'text-on-secondary-container', 'cursor-default');
+        btn.disabled = true;
+      });
+    });
+  </script>
+</body></html>

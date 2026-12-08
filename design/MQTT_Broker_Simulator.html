@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MQTT Broker Simulator — IoT Teaching Studio (NetClass BMI)</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-container": "#86f2e4",
+            "error-container": "#ffdad6",
+            "on-primary": "#ffffff",
+            "outline-variant": "#c4c6d0",
+            "unikl-royal": "#1E3A8A",
+            "tertiary": "#261400",
+            "on-surface-variant": "#44474f",
+            "on-primary-fixed-variant": "#2d4674",
+            "on-error-container": "#93000a",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed-variant": "#653e00",
+            "on-tertiary-container": "#cf8400",
+            "on-secondary-container": "#006f66",
+            "surface-dim": "#cbdbf5",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#d3e4fe",
+            "surface-container-high": "#dce9ff",
+            "surface-bright": "#f8f9ff",
+            "primary-fixed": "#d8e2ff",
+            "on-error": "#ffffff",
+            "surface-container": "#e5eeff",
+            "on-surface": "#0b1c30",
+            "secondary-fixed": "#89f5e7",
+            "error": "#ba1a1a",
+            "tertiary-fixed-dim": "#ffb95f",
+            "surface-tint": "#465e8e",
+            "surface-variant": "#d3e4fe",
+            "tertiary-container": "#422700",
+            "on-background": "#0b1c30",
+            "inverse-on-surface": "#eaf1ff",
+            "tertiary-fixed": "#ffddb8",
+            "secondary": "#006a61",
+            "on-primary-fixed": "#001a41",
+            "on-tertiary-fixed": "#2a1700",
+            "secondary-fixed-dim": "#6bd8cb",
+            "on-secondary-fixed": "#00201d",
+            "on-secondary-fixed-variant": "#005049",
+            "primary-container": "#0f2c59",
+            "inverse-primary": "#aec7fd",
+            "outline": "#747780",
+            "bloom-analyse": "#7C3AED",
+            "bloom-apply": "#0D9488",
+            "background": "#f8f9ff",
+            "bloom-remember": "#64748B",
+            "bloom-create": "#DC2626",
+            "on-primary-container": "#7c94c8",
+            "primary": "#00173b",
+            "primary-fixed-dim": "#aec7fd",
+            "surface": "#f8f9ff",
+            "bloom-understand": "#0284C7",
+            "inverse-surface": "#213145",
+            "surface-container-low": "#eff4ff",
+            "surface-container-lowest": "#ffffff",
+            "bloom-evaluate": "#D97706"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "margin": "2rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Plus Jakarta Sans"],
+            "title-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "display-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    @keyframes packetFlowRight {
+      0% { transform: translateX(0); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateX(100%); opacity: 0; }
+    }
+    @keyframes packetFlowLeft {
+      0% { transform: translateX(100%); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateX(0); opacity: 0; }
+    }
+    .animate-packet-right {
+      animation: packetFlowRight 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .animate-packet-left {
+      animation: packetFlowLeft 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .glass-surface {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+    .glass-elevated {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 32px -8px rgba(15, 44, 89, 0.12);
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-surface via-surface-container-low to-surface-container text-on-surface min-h-screen flex flex-col font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-primary">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-6 py-3 bg-surface-container-lowest/80 dark:bg-inverse-surface/80 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-[20px]">hub</span>
+</div>
+<span class="text-title-lg font-title-lg font-bold tracking-tight text-primary dark:text-inverse-primary">IoT Teaching Studio</span>
+</div>
+<!-- Search Bar on Left -->
+<div class="hidden md:flex items-center bg-surface-container-low/80 border border-outline-variant/50 rounded-lg px-3 py-1.5 w-72 focus-within:ring-2 focus-within:ring-primary-container transition-all">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] mr-2">search</span>
+<input class="bg-transparent border-none p-0 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0 w-full" placeholder="Search simulators, topics, CLOs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed/70 text-on-primary-fixed font-label-md text-label-md border border-primary/10">
+<span class="material-symbols-outlined text-[16px]">school</span>
+        Role: Lecturer
+      </span>
+<button aria-label="Notifications" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-all duration-200 relative" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-bloom-create"></span>
+</button>
+<button aria-label="Help" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">help</span>
+</button>
+<div class="flex items-center gap-2.5 pl-2 border-l border-outline-variant/40">
+<img class="w-8 h-8 rounded-full object-cover ring-2 ring-primary-fixed" data-alt="Portrait of Dr. Aisyah binti Rahman, a Malaysian female engineering lecturer in smart academic attire, smiling warmly in a bright, modern university office with subtle cool-slate glassmorphism tones and soft natural daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUI5uXq-weYrqpAMbE9f23wReJJRAb8If4DAvnehmBiGWAaxIDdhLqqli-IsZAk8wf5tds5LA3Sg23aXWjQYropqtG68u8pwfIgGG84xt49hbDIavz7ObddMAzP-Biv21jHL7GtdYYw5Hz86M6pX7tCtWDDcLPTgxRWRU4OWOPrNiax9k15oHAhhZMhigBNw32j4wKOpmGxLZO4IH-S-rc3FK17tQHhyTbOqNfKzY"/>
+</div>
+</div>
+</header>
+<div class="flex flex-1 min-h-0">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col justify-between h-[calc(100vh-61px)] sticky top-[61px] w-64 py-6 px-4 bg-surface-container-lowest/75 dark:bg-inverse-surface/75 backdrop-blur-md border-r border-outline-variant/40 dark:border-outline/30 shadow-sm dark:shadow-none shrink-0">
+<div class="space-y-6">
+<!-- Profile Header -->
+<div class="flex items-center gap-3 px-2 pb-4 border-b border-outline-variant/30">
+<img class="w-10 h-10 rounded-full object-cover ring-2 ring-primary-fixed" data-alt="Close-up academic headshot of Dr. Aisyah binti Rahman, senior IoT lecturer at UniKL BMI, wearing a navy blazer and hijab, illuminated by clean studio lighting against a soft cool-blue backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXUDbFHI3JI_72wAXJ6xtr_1BxiAj4BkOC2rnFmCbIcZ2ep7_Jc42Cdj1I8FJRMWdEOPu32IHh7-znpUnVGu-DxeZPRDSqzx8z-C0N2bIo7VICZBWw5_lOx9ADcixxU5aTVm7Y7STaVfHFNrTp4YQg5EOP3jBo8P5CyFWoZXFRZOR410oXqXOeGX4TwUcj_QPVTEzLqmCB93o49YsWURowlGQc24aipxD0Y4YETU4"/>
+<div class="min-w-0">
+<p class="text-title-md font-title-md text-primary dark:text-inverse-primary truncate">Dr. Aisyah binti Rahman</p>
+<p class="text-label-md font-label-md text-on-surface-variant truncate">Lecturer • UniKL BMI</p>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav aria-label="Main Navigation" class="space-y-1">
+<a class="flex items-center gap-3 py-2.5 rounded-r-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-r-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span>My Courses</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-r-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+<span>AI Content Studio</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-r-lg text-label-lg font-label-lg text-primary dark:text-inverse-primary font-bold border-l-4 border-primary dark:border-inverse-primary pl-3 bg-surface-container/60 hover:bg-surface-container dark:hover:bg-primary-container transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">memory</span>
+<span>Simulator Library</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-r-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">quiz</span>
+<span>Question Bank</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-r-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">science</span>
+<span>Assignments &amp; Labs</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-r-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-r-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Institutional Badge -->
+<div class="glass-surface rounded-xl p-3 text-center">
+<p class="text-label-sm font-label-sm text-primary">NetClass BMI • v2.4</p>
+<p class="text-label-md font-label-md text-on-surface-variant mt-0.5">UniKL British Malaysian Institute</p>
+</div>
+</aside>
+<!-- Main Simulator Workspace -->
+<main class="flex-1 p-4 md:p-6 lg:p-8 max-w-[1600px] mx-auto w-full space-y-6">
+<!-- Simulator Header Bar -->
+<section class="glass-elevated rounded-xl p-4 md:p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+<div class="flex flex-wrap items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary-container text-on-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[22px]">lan</span>
+</div>
+<div>
+<div class="flex items-center gap-2.5">
+<h1 class="font-headline-md text-headline-md text-primary">MQTT Broker Simulator</h1>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">LIVE SANDBOX</span>
+</div>
+<p class="text-label-md font-label-md text-on-surface-variant">Interactive Protocol &amp; QoS Handshake Visualizer • CLO2: Analyse IoT Transport Protocols</p>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<!-- Scenario Preset Selector -->
+<div class="flex items-center gap-2 bg-surface-container-lowest/85 border border-outline-variant rounded-lg px-3 py-2">
+<span class="material-symbols-outlined text-[18px] text-primary">tune</span>
+<label class="text-label-md font-label-md text-on-surface-variant sr-only" for="scenario-preset">Scenario Preset</label>
+<select class="bg-transparent border-none p-0 pr-6 text-label-lg font-label-lg text-primary focus:ring-0 cursor-pointer" id="scenario-preset">
+<option selected="" value="farm-drop">Farm Sensors with Network Drop</option>
+<option value="smart-home">Smart Home Telemetry (QoS 0)</option>
+<option value="industrial-lwt">Industrial PLC with LWT Alert</option>
+</select>
+</div>
+<!-- Save Scenario Preset Button -->
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg glass-surface border border-primary-container text-primary-container font-label-lg text-label-lg hover:bg-surface-container transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">bookmark_add</span>
+<span>Save Scenario Preset</span>
+</button>
+<!-- Embed in Lesson Button -->
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-unikl-royal shadow-sm transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">integration_instructions</span>
+<span>Embed in Lesson</span>
+</button>
+</div>
+</section>
+<!-- Main 3-Column Workspace -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- LEFT PANEL: Virtual Clients (3 columns on lg) -->
+<section class="lg:col-span-3 glass-surface rounded-xl p-5 space-y-5">
+<div class="flex items-center justify-between border-b border-outline-variant/40 pb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">devices</span>
+<h2 class="font-title-md text-title-md text-primary">Virtual Clients</h2>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm">3 Active</span>
+</div>
+<!-- Publisher Card -->
+<div class="bg-surface-container-lowest/80 rounded-xl p-3.5 border border-outline-variant/50 space-y-2">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded-md bg-bloom-apply/15 text-bloom-apply border border-bloom-apply/30 font-label-sm text-label-sm">PUBLISHER</span>
+<span class="flex items-center gap-1 text-label-md font-label-md text-secondary">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span> Online
+              </span>
+</div>
+<p class="font-title-md text-title-md text-on-surface">PalmOil_SoilSensor_01</p>
+<div class="bg-surface-container-low rounded-lg px-2.5 py-1.5 border border-outline-variant/30">
+<p class="text-label-sm font-label-sm text-on-surface-variant">TOPIC</p>
+<code class="text-label-md font-label-md text-primary break-all">ladang/blokA/kelembapan</code>
+</div>
+</div>
+<!-- Subscribers List -->
+<div class="space-y-2.5">
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Subscribers</p>
+<div class="bg-surface-container-lowest/80 rounded-xl p-3 border border-outline-variant/50 space-y-1.5">
+<div class="flex items-center justify-between">
+<p class="font-label-lg text-label-lg font-semibold text-on-surface">Dashboard_Client</p>
+<span class="w-2 h-2 rounded-full bg-bloom-understand"></span>
+</div>
+<code class="block text-label-md font-label-md text-bloom-understand bg-bloom-understand/10 px-2 py-1 rounded">ladang/+/kelembapan</code>
+</div>
+<div class="bg-surface-container-lowest/80 rounded-xl p-3 border border-outline-variant/50 space-y-1.5">
+<div class="flex items-center justify-between">
+<p class="font-label-lg text-label-lg font-semibold text-on-surface">Logger_Client</p>
+<span class="w-2 h-2 rounded-full bg-bloom-analyse"></span>
+</div>
+<code class="block text-label-md font-label-md text-bloom-analyse bg-bloom-analyse/10 px-2 py-1 rounded">ladang/#</code>
+</div>
+</div>
+<!-- QoS Selector -->
+<div class="space-y-2 pt-2 border-t border-outline-variant/40">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-primary">Quality of Service (QoS)</span>
+<span class="text-label-sm font-label-sm text-bloom-analyse">Exactly Once</span>
+</div>
+<div aria-label="QoS Level Selector" class="grid grid-cols-3 gap-2" role="group">
+<button class="qos-btn py-2 rounded-lg border border-outline-variant bg-surface-container-lowest/70 text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container transition-all" data-qos="0" type="button">QoS 0</button>
+<button class="qos-btn py-2 rounded-lg border border-outline-variant bg-surface-container-lowest/70 text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container transition-all" data-qos="1" type="button">QoS 1</button>
+<button class="qos-btn py-2 rounded-lg border border-primary-container bg-primary-container text-on-primary font-label-lg text-label-lg shadow-sm transition-all" data-qos="2" type="button">QoS 2</button>
+</div>
+</div>
+<!-- Toggles: Retained, LWT, Network Drop -->
+<div class="space-y-3 pt-2 border-t border-outline-variant/40">
+<label class="flex items-center justify-between cursor-pointer">
+<span class="text-body-md font-body-md text-on-surface">Retained Message</span>
+<input checked="" class="rounded border-outline-variant text-primary-container focus:ring-primary-container h-4 w-4" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between cursor-pointer">
+<span class="text-body-md font-body-md text-on-surface">Last Will &amp; Testament (LWT)</span>
+<input checked="" class="rounded border-outline-variant text-primary-container focus:ring-primary-container h-4 w-4" type="checkbox"/>
+</label>
+<!-- Prominent Simulate Network Drop Toggle -->
+<div class="p-3 rounded-xl bg-error-container/50 border border-error/30 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error text-[20px]">wifi_off</span>
+<div>
+<p class="font-label-lg text-label-lg text-on-error-container font-semibold">Simulate Network Drop</p>
+<p class="text-label-sm font-label-sm text-on-error-container/80">Test QoS 2 recovery</p>
+</div>
+</div>
+<button aria-checked="false" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-outline/40 transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-error" id="network-drop-toggle" role="switch" type="button">
+<span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-surface-container-lowest shadow ring-0 transition duration-200 ease-in-out translate-x-0" id="network-drop-knob"></span>
+</button>
+</div>
+</div>
+</section>
+<!-- CENTER CANVAS: Animated Packet-Flow Diagram (6 columns on lg) -->
+<section class="lg:col-span-6 glass-elevated rounded-xl p-5 flex flex-col justify-between space-y-5">
+<!-- Simulator Toolbar -->
+<div class="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant/40 pb-4">
+<div>
+<h2 class="font-title-md text-title-md text-primary">QoS 2 Handshake Sequence</h2>
+<p class="text-label-md font-label-md text-on-surface-variant">4-Way Handshake: PUBLISH → PUBREC → PUBREL → PUBCOMP</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md hover:bg-unikl-royal transition-all" id="btn-play" type="button">
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+<span>Play</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg glass-surface border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container transition-all" id="btn-pause" type="button">
+<span class="material-symbols-outlined text-[16px]">pause</span>
+<span>Pause</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg glass-surface border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container transition-all" id="btn-step" type="button">
+<span class="material-symbols-outlined text-[16px]">skip_next</span>
+<span>Step</span>
+</button>
+</div>
+</div>
+<!-- Network Nodes & Sequence Diagram -->
+<div class="relative bg-surface-container-low/60 rounded-xl p-4 md:p-6 border border-outline-variant/40 space-y-6">
+<!-- 3 Nodes Header -->
+<div class="grid grid-cols-3 gap-3 text-center">
+<!-- Publisher Node -->
+<div class="glass-surface rounded-xl p-3 border-t-4 border-t-bloom-apply">
+<span class="material-symbols-outlined text-bloom-apply text-[24px]">sensors</span>
+<p class="font-label-lg text-label-lg text-primary mt-1 truncate">PalmOil_SoilSensor_01</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Publisher</p>
+</div>
+<!-- Broker Node -->
+<div class="glass-elevated rounded-xl p-3 border-t-4 border-t-primary-container">
+<span class="material-symbols-outlined text-primary-container text-[24px]">dns</span>
+<p class="font-label-lg text-label-lg text-primary mt-1">Virtual MQTT Broker</p>
+<p class="text-label-sm font-label-sm text-secondary font-semibold">Port 1883 • Active</p>
+</div>
+<!-- Subscribers Node -->
+<div class="glass-surface rounded-xl p-3 border-t-4 border-t-bloom-understand">
+<span class="material-symbols-outlined text-bloom-understand text-[24px]">monitoring</span>
+<p class="font-label-lg text-label-lg text-primary mt-1">Subscribers (2)</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Dashboard &amp; Logger</p>
+</div>
+</div>
+<!-- QoS 2 Handshake Steps -->
+<div class="space-y-4 py-2">
+<!-- Step 1: PUBLISH -->
+<div class="flex items-center gap-3">
+<span class="w-24 shrink-0 px-2.5 py-1 rounded-full bg-bloom-understand/15 text-bloom-understand border border-bloom-understand/30 font-label-sm text-label-sm text-center">1. PUBLISH</span>
+<div class="flex-1 relative h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="packet-bar animate-packet-right absolute top-0 left-0 w-1/3 h-full bg-bloom-understand rounded-full"></div>
+</div>
+<span class="text-label-md font-label-md text-on-surface-variant w-36 text-right">Sensor → Broker</span>
+</div>
+<!-- Step 2: PUBREC -->
+<div class="flex items-center gap-3">
+<span class="w-24 shrink-0 px-2.5 py-1 rounded-full bg-bloom-apply/15 text-bloom-apply border border-bloom-apply/30 font-label-sm text-label-sm text-center">2. PUBREC</span>
+<div class="flex-1 relative h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="packet-bar animate-packet-left absolute top-0 left-0 w-1/3 h-full bg-bloom-apply rounded-full" style="animation-delay: 0.6s;"></div>
+</div>
+<span class="text-label-md font-label-md text-on-surface-variant w-36 text-right">Broker → Sensor</span>
+</div>
+<!-- Step 3: PUBREL (Highlighted Active Step) -->
+<div class="flex items-center gap-3 p-2.5 rounded-xl bg-bloom-evaluate/10 border border-bloom-evaluate/40">
+<span class="w-24 shrink-0 px-2.5 py-1 rounded-full bg-bloom-evaluate/20 text-bloom-evaluate border border-bloom-evaluate/40 font-label-sm text-label-sm text-center font-bold">3. PUBREL</span>
+<div class="flex-1 relative h-2.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="packet-bar animate-packet-right absolute top-0 left-0 w-1/3 h-full bg-bloom-evaluate rounded-full" style="animation-delay: 1.2s;"></div>
+</div>
+<span class="text-label-md font-label-md text-primary font-semibold w-36 text-right">Sensor → Broker</span>
+</div>
+<!-- Step 4: PUBCOMP -->
+<div class="flex items-center gap-3">
+<span class="w-24 shrink-0 px-2.5 py-1 rounded-full bg-bloom-analyse/15 text-bloom-analyse border border-bloom-analyse/30 font-label-sm text-label-sm text-center">4. PUBCOMP</span>
+<div class="flex-1 relative h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="packet-bar animate-packet-left absolute top-0 left-0 w-1/3 h-full bg-bloom-analyse rounded-full" style="animation-delay: 1.8s;"></div>
+</div>
+<span class="text-label-md font-label-md text-on-surface-variant w-36 text-right">Broker → Subscribers</span>
+</div>
+</div>
+<!-- Network Drop Alert Banner (Hidden by default, shown when toggled) -->
+<div class="hidden items-center justify-between p-3 rounded-xl bg-error-container text-on-error-container border border-error/30" id="network-drop-banner">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+<span class="font-label-lg text-label-lg">Network Drop Simulated! Broker holding state until PUBREL retry succeeds.</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-error text-on-error font-label-sm text-label-sm">PACKET LOSS</span>
+</div>
+</div>
+<!-- Live Telemetry Payload Footer -->
+<div class="flex flex-wrap items-center justify-between gap-2 text-label-md font-label-md text-on-surface-variant bg-surface-container-lowest/70 px-4 py-2.5 rounded-xl border border-outline-variant/40">
+<span>Payload: <code class="text-primary font-semibold">{"moisture": 68.4, "unit": "%", "qos": 2}</code></span>
+<span class="flex items-center gap-1.5 text-secondary font-semibold">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+              Zero Duplicate Delivery Guaranteed
+            </span>
+</div>
+</section>
+<!-- RIGHT PANEL: Explain this step AI Assistant (3 columns on lg) -->
+<section class="lg:col-span-3 glass-surface rounded-xl p-5 space-y-4">
+<div class="flex items-center justify-between border-b border-outline-variant/40 pb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-bloom-analyse text-[20px]">auto_awesome</span>
+<h2 class="font-title-md text-title-md text-primary">Explain this step</h2>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-bloom-understand/15 text-bloom-understand border border-bloom-understand/30 font-label-sm text-label-sm">AI Assistant</span>
+</div>
+<button class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-unikl-royal shadow-sm transition-all duration-200" id="btn-explain-pubrel" type="button">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+<span>Explain PUBREL</span>
+</button>
+<!-- Student-Friendly Explanation Card -->
+<div class="bg-surface-container-lowest/90 rounded-xl p-4 border border-outline-variant/50 space-y-3 shadow-sm" id="explanation-card">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-0.5 rounded-full bg-bloom-evaluate/15 text-bloom-evaluate border border-bloom-evaluate/30 font-label-sm text-label-sm">STEP 3: PUBREL</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Bloom: Understand</span>
+</div>
+<h3 class="font-title-md text-title-md text-primary">Why does the sensor send PUBREL?</h3>
+<p class="text-body-md font-body-md text-on-surface-variant leading-relaxed">
+              Think of <strong>PUBREL (Publish Release)</strong> as saying: <em>"Okay Broker, I know you safely received my soil moisture reading (via PUBREC). You can now release it to the Dashboard and Logger!"</em>
+</p>
+<div class="bg-surface-container-low rounded-lg p-3 border border-outline-variant/30 space-y-1.5">
+<p class="text-label-md font-label-md text-primary font-semibold">Key Takeaway for Students:</p>
+<p class="text-label-md font-label-md text-on-surface-variant">
+                If the network drops before <strong>PUBREL</strong> arrives, the sensor will resend PUBREL—never the original data—preventing duplicate readings.
+              </p>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<script>
+    // QoS Selector Interaction
+    const qosButtons = document.querySelectorAll('.qos-btn');
+    qosButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        qosButtons.forEach(b => {
+          b.classList.remove('bg-primary-container', 'text-on-primary', 'border-primary-container', 'shadow-sm');
+          b.classList.add('bg-surface-container-lowest/70', 'text-on-surface-variant', 'border-outline-variant');
+        });
+        btn.classList.remove('bg-surface-container-lowest/70', 'text-on-surface-variant', 'border-outline-variant');
+        btn.classList.add('bg-primary-container', 'text-on-primary', 'border-primary-container', 'shadow-sm');
+      });
+    });
+
+    // Simulate Network Drop Toggle
+    const dropToggle = document.getElementById('network-drop-toggle');
+    const dropKnob = document.getElementById('network-drop-knob');
+    const dropBanner = document.getElementById('network-drop-banner');
+    let isDropped = false;
+
+    dropToggle.addEventListener('click', () => {
+      isDropped = !isDropped;
+      dropToggle.setAttribute('aria-checked', isDropped);
+      if (isDropped) {
+        dropToggle.classList.remove('bg-outline/40');
+        dropToggle.classList.add('bg-error');
+        dropKnob.classList.remove('translate-x-0');
+        dropKnob.classList.add('translate-x-5');
+        dropBanner.classList.remove('hidden');
+        dropBanner.classList.add('flex');
+      } else {
+        dropToggle.classList.add('bg-outline/40');
+        dropToggle.classList.remove('bg-error');
+        dropKnob.classList.add('translate-x-0');
+        dropKnob.classList.remove('translate-x-5');
+        dropBanner.classList.add('hidden');
+        dropBanner.classList.remove('flex');
+      }
+    });
+
+    // Play / Pause Packet Animation
+    const packetBars = document.querySelectorAll('.packet-bar');
+    document.getElementById('btn-pause').addEventListener('click', () => {
+      packetBars.forEach(bar => bar.style.animationPlayState = 'paused');
+    });
+    document.getElementById('btn-play').addEventListener('click', () => {
+      packetBars.forEach(bar => bar.style.animationPlayState = 'running');
+    });
+
+    // Explain PUBREL Button Micro-interaction
+    const explainBtn = document.getElementById('btn-explain-pubrel');
+    const explainCard = document.getElementById('explanation-card');
+    explainBtn.addEventListener('click', () => {
+      explainCard.classList.add('ring-2', 'ring-bloom-evaluate');
+      setTimeout(() => {
+        explainCard.classList.remove('ring-2', 'ring-bloom-evaluate');
+      }, 800);
+    });
+  </script>
+</body></html>

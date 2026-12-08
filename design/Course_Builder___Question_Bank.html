@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IoT Teaching Studio — Course Builder &amp; Question Bank</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-container": "#86f2e4",
+            "error-container": "#ffdad6",
+            "on-primary": "#ffffff",
+            "outline-variant": "#c4c6d0",
+            "unikl-royal": "#1E3A8A",
+            "tertiary": "#261400",
+            "on-surface-variant": "#44474f",
+            "on-primary-fixed-variant": "#2d4674",
+            "on-error-container": "#93000a",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed-variant": "#653e00",
+            "on-tertiary-container": "#cf8400",
+            "on-secondary-container": "#006f66",
+            "surface-dim": "#cbdbf5",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#d3e4fe",
+            "surface-container-high": "#dce9ff",
+            "surface-bright": "#f8f9ff",
+            "primary-fixed": "#d8e2ff",
+            "on-error": "#ffffff",
+            "surface-container": "#e5eeff",
+            "on-surface": "#0b1c30",
+            "secondary-fixed": "#89f5e7",
+            "error": "#ba1a1a",
+            "tertiary-fixed-dim": "#ffb95f",
+            "surface-tint": "#465e8e",
+            "surface-variant": "#d3e4fe",
+            "tertiary-container": "#422700",
+            "on-background": "#0b1c30",
+            "inverse-on-surface": "#eaf1ff",
+            "tertiary-fixed": "#ffddb8",
+            "secondary": "#006a61",
+            "on-primary-fixed": "#001a41",
+            "on-tertiary-fixed": "#2a1700",
+            "secondary-fixed-dim": "#6bd8cb",
+            "on-secondary-fixed": "#00201d",
+            "on-secondary-fixed-variant": "#005049",
+            "primary-container": "#0f2c59",
+            "inverse-primary": "#aec7fd",
+            "outline": "#747780",
+            "bloom-analyse": "#7C3AED",
+            "bloom-apply": "#0D9488",
+            "background": "#f8f9ff",
+            "bloom-remember": "#64748B",
+            "bloom-create": "#DC2626",
+            "on-primary-container": "#7c94c8",
+            "primary": "#00173b",
+            "primary-fixed-dim": "#aec7fd",
+            "surface": "#f8f9ff",
+            "bloom-understand": "#0284C7",
+            "inverse-surface": "#213145",
+            "surface-container-low": "#eff4ff",
+            "surface-container-lowest": "#ffffff",
+            "bloom-evaluate": "#D97706"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "margin": "2rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Plus Jakarta Sans"],
+            "title-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "display-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 12px 32px -8px rgba(15, 44, 89, 0.08);
+    }
+    .glass-elevated {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 32px -8px rgba(15, 44, 89, 0.12);
+    }
+    .glass-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.95);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-surface-bright via-surface-container-low to-surface-container text-on-surface min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-6 py-3 bg-surface-container-lowest/80 dark:bg-inverse-surface/80 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-on-primary" data-icon="hub">hub</span>
+</div>
+<span class="text-title-lg font-title-lg font-bold tracking-tight text-primary dark:text-inverse-primary">IoT Teaching Studio</span>
+</div>
+<!-- Search bar on left -->
+<div class="hidden md:flex items-center bg-surface-container-lowest/85 border border-outline-variant/60 rounded-xl px-3 py-1.5 w-72 focus-within:ring-2 focus-within:ring-primary-container transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-2 text-lg" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 p-0 text-body-md font-body-md text-on-surface placeholder-on-surface-variant w-full" placeholder="Search questions, CLOs, topics..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-surface-container text-primary font-label-md text-label-md border border-outline-variant/40">
+        Role: Lecturer
+      </span>
+<button aria-label="notifications" class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button aria-label="help" class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<div class="h-9 w-9 rounded-full overflow-hidden border border-outline-variant/60 shadow-sm">
+<img alt="Dr. Aisyah binti Rahman" class="w-full h-full object-cover" data-alt="Portrait of Dr. Aisyah binti Rahman, a Malaysian female engineering lecturer in her late 30s wearing a neat navy blazer and light-colored hijab, smiling warmly in a bright modern university office with soft cool-slate lighting and clean academic glassmorphism aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVmHDRpuY1bKg5LK3i01BgyMnW2fL7RllAi8SVC0qNz9R7dqVtyETg2S8851b-AqKYGzXFjaVfeuQ79SxLhMWymIehFeFrRBQzAjEtHU31dNzsNvBy-GbabodHLFL-8oQLXPKN_Jr7yq3bj7_5rzq5rH86RGdDuUkXNWWUvltMJyIGeCoL7x59SZlr-wEXIj2YS59E2a3EBatIkuxXoMo15d1FFJwWSistJkEwb7g"/>
+</div>
+</div>
+</header>
+<div class="flex flex-1 min-h-0">
+<!-- SideNavBar (Desktop Rail) -->
+<aside class="hidden lg:flex flex-col justify-between w-64 shrink-0 py-6 px-4 bg-surface-container-lowest/75 dark:bg-inverse-surface/75 backdrop-blur-md border-r border-outline-variant/40 dark:border-outline/30 shadow-sm dark:shadow-none">
+<div class="space-y-6">
+<!-- Header Profile -->
+<div class="flex items-center gap-3 px-2">
+<img alt="Dr. Aisyah binti Rahman" class="w-10 h-10 rounded-full object-cover border border-outline-variant/60" data-alt="Portrait of Dr. Aisyah binti Rahman, a Malaysian female engineering lecturer in her late 30s wearing a neat navy blazer and light-colored hijab, smiling warmly in a bright modern university office with soft cool-slate lighting and clean academic glassmorphism aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHQvAsmUzzf2P8Plq9NKRldlI5cFnZOxZWXTxofDPotmkwTkHY6avUVdIhWQHfxtHcNPsVwM7d-KyknOwGwfJJglBOhFCa9B_QPhhhcfDSMlFFlheuSdCYM56rKcHvnrrZ29Ya0kTnbTkqdiMi7-zotKK5Ax_1kFOZal4hPEN8OVsAFO2S38zJN2QDWVH2O1vDRF58w8zyvNJM8oAWjs1_2aTHo3H5UQV5xoqt5P8"/>
+<div class="min-w-0">
+<p class="text-title-md font-title-md text-on-surface truncate">Dr. Aisyah binti Rahman</p>
+<p class="text-label-md font-label-md text-on-surface-variant truncate">Lecturer • UniKL BMI</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="space-y-1">
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span>My Courses</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span>AI Content Studio</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="memory">memory</span>
+<span>Simulator Library</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-label-lg font-label-lg text-primary dark:text-inverse-primary font-bold border-l-4 border-primary dark:border-inverse-primary pl-3 bg-surface-container/60 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="quiz" style="font-variation-settings: 'FILL' 1;">quiz</span>
+<span>Question Bank</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="science">science</span>
+<span>Assignments &amp; Labs</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-primary-container hover:text-primary dark:hover:text-inverse-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<div class="glass-card rounded-xl p-3.5 text-label-md font-label-md text-on-surface-variant">
+<div class="flex items-center justify-between mb-1">
+<span class="text-primary font-semibold">NetClass BMI</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-label-sm font-label-sm">v2.4</span>
+</div>
+<p>Academic Session 2025/2026</p>
+</div>
+</aside>
+<!-- Main Split Workspace -->
+<main class="flex-1 p-4 md:p-6 lg:p-8 overflow-y-auto">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant mb-1">Course Builder &amp; Assessment</p>
+<h1 class="text-headline-md md:text-headline-lg font-headline-md md:font-headline-lg text-primary">Question Bank &amp; Assessment Blueprint</h1>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass-card text-primary font-label-lg text-label-lg border border-primary-container hover:bg-surface-container-lowest transition-all" id="btn-export" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="download">download</span>
+<span>Export Moodle XML / Markdown</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-unikl-royal shadow-sm transition-all" id="btn-assemble" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="auto_fix_high">auto_fix_high</span>
+<span>Auto-Assemble Quiz by Blueprint</span>
+</button>
+</div>
+</div>
+<!-- 12-Column Split Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Sidebar Tree: Course Structure (4 cols on desktop) -->
+<section class="lg:col-span-4 glass-card rounded-xl p-5 space-y-4">
+<div class="flex items-center justify-between border-b border-outline-variant/40 pb-3">
+<div>
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Course Syllabus Tree</span>
+<h2 class="text-title-md font-title-md text-primary mt-0.5">Connectivity &amp; Networks for IoT</h2>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-primary text-label-sm font-label-sm">18 Topics</span>
+</div>
+<!-- Expandable Modules -->
+<div class="space-y-3" id="course-tree">
+<!-- Module 1 -->
+<div class="rounded-xl bg-surface-container-lowest/70 border border-outline-variant/40 overflow-hidden">
+<button class="module-toggle w-full flex items-center justify-between p-3 text-left hover:bg-surface-container/60 transition-colors" data-target="mod-1" type="button">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-primary transition-transform duration-200 rotate-90" data-icon="chevron_right">chevron_right</span>
+<span class="text-label-lg font-label-lg text-on-surface font-semibold truncate">Module 1: Networking Protocols</span>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant shrink-0 ml-2">12 Qs</span>
+</button>
+<div class="px-3 pb-3 space-y-2 border-t border-outline-variant/30 pt-2" id="mod-1">
+<div class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container/70 cursor-pointer topic-item" data-topic="Module 1">
+<span class="text-body-md font-body-md text-on-surface">1.1 OSI vs TCP/IP Stack</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-label-sm font-label-sm border border-outline-variant/50">CLO1</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container/70 cursor-pointer topic-item" data-topic="Module 1">
+<span class="text-body-md font-body-md text-on-surface">1.2 HTTP/HTTPS &amp; RESTful IoT</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-label-sm font-label-sm border border-outline-variant/50">CLO2</span>
+</div>
+</div>
+</div>
+<!-- Module 2 -->
+<div class="rounded-xl bg-surface-container-lowest/70 border border-outline-variant/40 overflow-hidden">
+<button class="module-toggle w-full flex items-center justify-between p-3 text-left hover:bg-surface-container/60 transition-colors" data-target="mod-2" type="button">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-primary transition-transform duration-200 rotate-90" data-icon="chevron_right">chevron_right</span>
+<span class="text-label-lg font-label-lg text-on-surface font-semibold truncate">Module 2: Data Link &amp; Network Layer</span>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant shrink-0 ml-2">18 Qs</span>
+</button>
+<div class="px-3 pb-3 space-y-2 border-t border-outline-variant/30 pt-2" id="mod-2">
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container/80 border border-primary-container/20 cursor-pointer topic-item" data-topic="Topic 2.5">
+<span class="text-body-md font-body-md text-primary font-semibold">Topic 2.5: IPv4 Subnetting</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest text-primary text-label-sm font-label-sm border border-outline-variant/60">CLO3</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container/70 cursor-pointer topic-item" data-topic="Module 2">
+<span class="text-body-md font-body-md text-on-surface">2.6 6LoWPAN &amp; IPv6 Addressing</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-label-sm font-label-sm border border-outline-variant/50">CLO4</span>
+</div>
+</div>
+</div>
+<!-- Module 3 -->
+<div class="rounded-xl bg-surface-container-lowest/70 border border-outline-variant/40 overflow-hidden">
+<button class="module-toggle w-full flex items-center justify-between p-3 text-left hover:bg-surface-container/60 transition-colors" data-target="mod-3" type="button">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-primary transition-transform duration-200 rotate-90" data-icon="chevron_right">chevron_right</span>
+<span class="text-label-lg font-label-lg text-on-surface font-semibold truncate">Module 3: Session/Application Layer</span>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant shrink-0 ml-2">15 Qs</span>
+</button>
+<div class="px-3 pb-3 space-y-2 border-t border-outline-variant/30 pt-2" id="mod-3">
+<div class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container/70 cursor-pointer topic-item" data-topic="Topic 3.3">
+<span class="text-body-md font-body-md text-on-surface">Topic 3.3: MQTT Fundamentals</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-label-sm font-label-sm border border-outline-variant/50">CLO4</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container/70 cursor-pointer topic-item" data-topic="Module 3">
+<span class="text-body-md font-body-md text-on-surface">3.4 CoAP &amp; Constrained REST</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-label-sm font-label-sm border border-outline-variant/50">CLO5</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Right Area: Question Bank & Assessment Blueprint (8 cols on desktop) -->
+<section class="lg:col-span-8 space-y-5">
+<!-- Filter Bar -->
+<div class="glass-card rounded-xl p-4">
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+<div>
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-1" for="filter-topic">Topic</label>
+<select class="w-full rounded-lg bg-surface-container-lowest/85 border border-outline-variant text-body-md font-body-md text-on-surface focus:ring-primary-container focus:border-primary-container" id="filter-topic">
+<option value="all">All Topics</option>
+<option value="Topic 2.5">2.5 IPv4 Subnetting</option>
+<option value="Topic 3.3">3.3 MQTT Fundamentals</option>
+<option value="Module 1">1.2 HTTP/HTTPS</option>
+</select>
+</div>
+<div>
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-1" for="filter-bloom">Bloom's Level</label>
+<select class="w-full rounded-lg bg-surface-container-lowest/85 border border-outline-variant text-body-md font-body-md text-on-surface focus:ring-primary-container focus:border-primary-container" id="filter-bloom">
+<option value="all">All Levels</option>
+<option value="Apply">Apply (C3)</option>
+<option value="Analyse">Analyse (C4)</option>
+<option value="Understand">Understand (C2)</option>
+</select>
+</div>
+<div>
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-1" for="filter-clo">CLO</label>
+<select class="w-full rounded-lg bg-surface-container-lowest/85 border border-outline-variant text-body-md font-body-md text-on-surface focus:ring-primary-container focus:border-primary-container" id="filter-clo">
+<option value="all">All CLOs (CLO1–CLO5)</option>
+<option value="CLO1">CLO1</option>
+<option value="CLO2">CLO2</option>
+<option value="CLO3">CLO3</option>
+<option value="CLO4">CLO4</option>
+<option value="CLO5">CLO5</option>
+</select>
+</div>
+<div>
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-1" for="filter-diff">Difficulty (1–5)</label>
+<select class="w-full rounded-lg bg-surface-container-lowest/85 border border-outline-variant text-body-md font-body-md text-on-surface focus:ring-primary-container focus:border-primary-container" id="filter-diff">
+<option value="all">Any Difficulty</option>
+<option value="2">2 Stars</option>
+<option value="3">3 Stars</option>
+<option value="4">4 Stars</option>
+<option value="5">5 Stars</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Question Cards List -->
+<div class="space-y-4" id="question-list">
+<!-- Question Card 1: IPv4 Subnetting -->
+<article class="question-card glass-card glass-hover rounded-xl p-5 transition-all duration-200" data-bloom="Apply" data-clo="CLO3" data-diff="4" data-topic="Topic 2.5">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-bloom-apply/10 text-bloom-apply border border-bloom-apply/30">Apply</span>
+<span class="px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container text-on-surface-variant border border-outline-variant/50">CLO3</span>
+<span class="text-label-md font-label-md text-on-surface-variant">Topic 2.5 • IPv4 Subnetting</span>
+</div>
+<div class="flex items-center gap-3">
+<div aria-label="Difficulty 4 out of 5" class="flex items-center text-bloom-evaluate">
+<span class="material-symbols-outlined text-base" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base text-outline-variant" data-icon="star">star</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-xs" data-icon="check_circle">check_circle</span>
+                    Reviewed
+                  </span>
+</div>
+</div>
+<p class="text-body-lg font-body-lg text-on-surface font-medium mb-3">
+                An IoT gateway is assigned the IPv4 address <code class="px-1.5 py-0.5 rounded bg-surface-container text-primary font-mono text-body-md">192.168.10.77/26</code>. Calculate the network address, broadcast address, and usable host range for this subnet.
+              </p>
+<div class="flex items-center justify-between text-label-md font-label-md text-on-surface-variant pt-3 border-t border-outline-variant/30">
+<span>Type: Numerical / Short Answer</span>
+<button class="text-primary font-semibold hover:underline" type="button">Edit Question</button>
+</div>
+</article>
+<!-- Question Card 2: MQTT QoS 2 -->
+<article class="question-card glass-card glass-hover rounded-xl p-5 transition-all duration-200" data-bloom="Analyse" data-clo="CLO4" data-diff="5" data-topic="Topic 3.3">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-bloom-analyse/10 text-bloom-analyse border border-bloom-analyse/30">Analyse</span>
+<span class="px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container text-on-surface-variant border border-outline-variant/50">CLO4</span>
+<span class="text-label-md font-label-md text-on-surface-variant">Topic 3.3 • MQTT Fundamentals</span>
+</div>
+<div class="flex items-center gap-3">
+<div aria-label="Difficulty 5 out of 5" class="flex items-center text-bloom-evaluate">
+<span class="material-symbols-outlined text-base" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-xs" data-icon="check_circle">check_circle</span>
+                    Reviewed
+                  </span>
+</div>
+</div>
+<p class="text-body-lg font-body-lg text-on-surface font-medium mb-3">
+                In an industrial telemetry deployment using MQTT QoS 2 (Exactly Once), explain why the 4-step handshake (<code class="px-1.5 py-0.5 rounded bg-surface-container text-primary font-mono text-body-md">PUBLISH → PUBREC → PUBREL → PUBCOMP</code>) prevents duplicate billing events compared to QoS 1.
+              </p>
+<div class="flex items-center justify-between text-label-md font-label-md text-on-surface-variant pt-3 border-t border-outline-variant/30">
+<span>Type: Structured Essay</span>
+<button class="text-primary font-semibold hover:underline" type="button">Edit Question</button>
+</div>
+</article>
+<!-- Question Card 3: HTTP Status Codes -->
+<article class="question-card glass-card glass-hover rounded-xl p-5 transition-all duration-200" data-bloom="Understand" data-clo="CLO2" data-diff="2" data-topic="Module 1">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-bloom-understand/10 text-bloom-understand border border-bloom-understand/30">Understand</span>
+<span class="px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container text-on-surface-variant border border-outline-variant/50">CLO2</span>
+<span class="text-label-md font-label-md text-on-surface-variant">Topic 1.2 • HTTP/HTTPS &amp; RESTful IoT</span>
+</div>
+<div class="flex items-center gap-3">
+<div aria-label="Difficulty 2 out of 5" class="flex items-center text-bloom-evaluate">
+<span class="material-symbols-outlined text-base" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base text-outline-variant" data-icon="star">star</span>
+<span class="material-symbols-outlined text-base text-outline-variant" data-icon="star">star</span>
+<span class="material-symbols-outlined text-base text-outline-variant" data-icon="star">star</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-xs" data-icon="check_circle">check_circle</span>
+                    Reviewed
+                  </span>
+</div>
+</div>
+<p class="text-body-lg font-body-lg text-on-surface font-medium mb-3">
+                When an IoT sensor node sends a <code class="px-1.5 py-0.5 rounded bg-surface-container text-primary font-mono text-body-md">POST /api/v1/readings</code> request with an expired bearer token, which HTTP status code should the cloud API return?
+              </p>
+<div class="flex items-center justify-between text-label-md font-label-md text-on-surface-variant pt-3 border-t border-outline-variant/30">
+<span>Type: Multiple Choice (4 Options)</span>
+<button class="text-primary font-semibold hover:underline" type="button">Edit Question</button>
+</div>
+</article>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 hidden glass-elevated rounded-xl px-4 py-3 flex items-center gap-3 text-body-md font-body-md text-primary" id="toast">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+<span id="toast-msg">Action completed.</span>
+</div>
+<script>
+    // Module expand/collapse
+    document.querySelectorAll('.module-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.target);
+        const icon = btn.querySelector('.material-symbols-outlined');
+        target.classList.toggle('hidden');
+        icon.classList.toggle('rotate-90');
+      });
+    });
+
+    // Filtering
+    const filters = ['filter-topic', 'filter-bloom', 'filter-clo', 'filter-diff'];
+    function applyFilters() {
+      const topic = document.getElementById('filter-topic').value;
+      const bloom = document.getElementById('filter-bloom').value;
+      const clo = document.getElementById('filter-clo').value;
+      const diff = document.getElementById('filter-diff').value;
+
+      document.querySelectorAll('.question-card').forEach(card => {
+        const matchTopic = topic === 'all' || card.dataset.topic === topic;
+        const matchBloom = bloom === 'all' || card.dataset.bloom === bloom;
+        const matchClo = clo === 'all' || card.dataset.clo === clo;
+        const matchDiff = diff === 'all' || card.dataset.diff === diff;
+        card.classList.toggle('hidden', !(matchTopic && matchBloom && matchClo && matchDiff));
+      });
+    }
+    filters.forEach(id => document.getElementById(id).addEventListener('change', applyFilters));
+
+    // Toast helper
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    document.getElementById('btn-assemble').addEventListener('click', () => {
+      showToast('Auto-assembled 10-question quiz matching CLO1–CLO5 blueprint.');
+    });
+    document.getElementById('btn-export').addEventListener('click', () => {
+      showToast('Exported Question Bank to Moodle XML & Markdown.');
+    });
+  </script>
+</body></html>
